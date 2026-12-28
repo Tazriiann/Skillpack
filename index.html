@@ -250,7 +250,7 @@ h1 .word>span{display:inline-block}
     <aside class="hero-price">
   <div class="price-card" id="priceCard">
           <span class="tag" data-i18n="priceTag">✦ Render Lab BD · সম্পূর্ণ কোর্স</span>
-          <h3>Make AI Animation<br />Full Guide</h3>
+          <h3>Make AI Animation<br /> Full Guide</h3>
           <div class="price-big"><span class="amt">৳499</span><span class="per" data-i18n-html="pricePer">একবার কিনলেই হবে</span></div>
           <ul>
             <li data-i18n="priceLi1">ধাপে ধাপে সম্পূর্ণ কোর্স</li>
@@ -655,6 +655,7 @@ footer .flogo span{color:var(--orange)}
     <div class="pay-card" id="order" data-method="">
       <div class="co-head">
         <button type="button" class="co-header-back" id="coBackBtn" data-i18n-aria="backBtn" aria-label="পেছনে"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <span class="co-logo" aria-hidden="true">R</span>
         <div class="co-payto">
           <div class="co-k" data-i18n="payingTo">যাকে পাঠাচ্ছেন</div>
           <div class="co-brand">Render Lab BD</div>
@@ -699,20 +700,22 @@ footer .flogo span{color:var(--orange)}
       <form class="order-form co-step" id="checkoutForm" hidden novalidate>
         <div class="co-number-panel">
           <h3 class="co-number-title" id="enterNumberTitle">আপনার বিকাশ নম্বর দিন যেখান থেকে পাঠাবেন</h3>
-          <input id="ordPhone" name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel" maxlength="14" required aria-describedby="payerHint" />
+          <input id="ordPhone" name="phone" type="tel" inputmode="numeric" data-i18n-ph="phonePh" placeholder="যেমন 01 xxxxxxxxx" autocomplete="tel" maxlength="14" required aria-describedby="payerHint" />
           <p class="co-number-hint" id="payerHint" data-i18n="payerHint">ঠিক এই নম্বর থেকেই টাকা পাঠাবেন — তাহলেই পেমেন্ট অটোমেটিক যাচাই হবে।</p>
         </div>
         <h3 class="co-title co-details-title" data-i18n="checkoutTitle">আপনার তথ্য</h3>
         <p class="co-hint" data-i18n="checkoutHint">নাম ও ইমেইল দিন। পেমেন্ট যাচাই হলেই কোর্স সরাসরি ইমেইলে যাবে।</p>
-        <label><span data-i18n="nameLabel">নাম *</span>
-          <input id="ordName" name="name" type="text" data-i18n-ph="namePh" placeholder="যেমন: রহিম উদ্দিন" autocomplete="name" required />
-        </label>
-        <label><span data-i18n="emailLabel">ইমেইল — কোর্স এই ইমেইলে যাবে *</span>
-          <input id="ordEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
-        </label>
+        <div class="co-details-grid">
+          <label><span data-i18n="nameLabel">নাম *</span>
+            <input id="ordName" name="name" type="text" data-i18n-ph="namePh" placeholder="যেমন: রহিম উদ্দিন" autocomplete="name" required />
+          </label>
+          <label><span data-i18n="emailLabel">ইমেইল — কোর্স এই ইমেইলে যাবে *</span>
+            <input id="ordEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </label>
+        </div>
         <div class="co-nav-row">
-          <button type="button" class="co-back-btn" id="backToMethodBtn" data-i18n="backBtn">← পেছনে</button>
-          <button type="submit" class="btn btn-molten btn-buy" id="orderBtn">চালিয়ে যান →</button>
+          <button type="button" class="co-back-btn" id="backToMethodBtn" data-i18n="cancelBtn">বাতিল</button>
+          <button type="submit" class="btn btn-molten btn-buy" id="orderBtn" data-i18n="submitBtn" disabled>জমা দিন</button>
         </div>
         <p class="email-note"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-i18n="emailNote">পেমেন্ট যাচাই হলেই কোর্স সরাসরি আপনার ইমেইলে চলে যাবে</span></p>
         <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
@@ -724,7 +727,7 @@ footer .flogo span{color:var(--orange)}
         <div class="co-copy-rows">
           <div class="co-copy-row">
             <div class="co-copy-main">
-              <div class="co-copy-label" data-i18n="sendToNumber">এই নম্বরে পাঠান</div>
+              <div class="co-copy-label" id="sendToLabel">এই নম্বরে Send Money করুন</div>
               <div class="co-copy-value" id="payNumberDisplay">01643-581957</div>
             </div>
             <button type="button" class="co-copy-btn" id="copyPayNumber"><span class="copy-label">কপি করুন</span></button>
@@ -737,11 +740,10 @@ footer .flogo span{color:var(--orange)}
             <button type="button" class="co-copy-btn" id="copyPayAmount"><span class="copy-label">কপি করুন</span></button>
           </div>
         </div>
-        <p class="co-order-line"><span data-i18n="orderIdLabel">Order ID</span>: <strong id="waitOrderId">RL-0000</strong></p>
         <div class="co-waiting" id="waitingBar" role="status" aria-live="polite">
           <span class="co-pulse" aria-hidden="true"></span>
           <span class="co-waiting-text" id="waitingText" data-i18n="waitingText">পেমেন্টের অপেক্ষায়…</span>
-          <span class="co-countdown" id="countdown">15:00</span>
+          <span class="co-countdown" id="countdown">15m 00s left</span>
         </div>
         <p class="co-dont-close" data-i18n="dontClose">পেমেন্ট পেলেই অটোমেটিক যাচাই হবে, কোর্স ইমেইলে যাবে। এই পেজ বন্ধ করবেন না।</p>
         <p class="co-trx-hint" data-i18n="trxFallbackHint">যাচাই হতে দেরি হচ্ছে?</p>
@@ -758,7 +760,10 @@ footer .flogo span{color:var(--orange)}
           <p id="timeoutBody"></p>
           <button type="button" class="btn btn-molten co-again" id="tryAgainBtn" data-i18n="tryAgain">আবার চেষ্টা করুন</button>
         </div>
-        <button type="button" class="co-back" id="changeNumberBtn" data-i18n="changeNumber">← নম্বর বদলান</button>
+        <div class="co-wait-foot">
+          <p class="co-order-line"><span data-i18n="orderIdLabel">Order ID</span>: <strong id="waitOrderId">RL-0000</strong></p>
+          <button type="button" class="co-back" id="changeNumberBtn" data-i18n="changeNumber">← নম্বর বদলান</button>
+        </div>
       </div>
 
       <!-- Step 4: verified -->
@@ -1909,6 +1914,51 @@ html[lang="en"] .hero p.sub{font-size:1.27rem;line-height:1.65}
 </style>
 
 <style>
+/* ---------- phones: buy button inside the first screen ----------
+   The stacked hero (badge + 3-line headline + subtext + tall price
+   card) pushed the big buy button below the fold on entry. On phones
+   the hero compacts — smaller badge, headline sized to wrap in two
+   lines, tighter subtext and price card — so the button is fully
+   visible without scrolling, even with browser chrome eating height.
+   Desktop layout, cover section and checkout are untouched. */
+@media(max-width:640px){
+  .hero{padding:86px 0 22px}
+  .hero-grid{gap:16px}
+  .hero .badge{font-size:.86rem;line-height:1.55;padding:6px 14px 6px 7px;gap:8px}
+  .hero .badge .dot{width:23px;height:23px;font-size:.72rem}
+  .hero h1{font-size:clamp(2rem,9.4vw,2.45rem);line-height:1.38;margin-top:14px;
+    max-width:none;padding:0 0 .04em}
+  html[lang="en"] .hero h1{font-size:clamp(1.9rem,8.7vw,2.3rem);line-height:1.16;max-width:none}
+  .hero p.sub{font-size:1.01rem;line-height:1.72;margin-top:12px;max-width:42ch}
+  html[lang="en"] .hero p.sub{font-size:.99rem;line-height:1.6}
+  .hero-price .price-card{padding:18px 19px 15px;border-radius:22px}
+  .hero-price .price-card .tag{font-size:.68rem;padding:5px 11px}
+  .hero-price .price-card h3{font-size:1.24rem;line-height:1.2;margin-top:10px}
+  .hero-price .price-card h3 br{display:none}
+  .hero-price .price-big{margin-top:7px;gap:10px}
+  .hero-price .price-big .amt{font-size:2.45rem}
+  .hero-price .price-big .per{font-size:.88rem}
+  .hero-price .price-card ul{margin-top:12px;gap:7px}
+  .hero-price .price-card li{font-size:.95rem;line-height:1.45}
+  .hero-price .price-card li::before{width:20px;height:20px;font-size:.7rem}
+  .hero-price .btn-price-buy{margin-top:14px;padding:15px 14px;font-size:1.12rem;line-height:1.55}
+  .price-buy-note{margin-top:9px;font-size:.88rem;line-height:1.6}
+}
+/* Short usable height (browser chrome showing): squeeze a little more */
+@media(max-width:640px) and (max-height:700px){
+  .hero{padding-top:80px}
+  .hero-grid{gap:13px}
+  .hero h1{font-size:clamp(1.9rem,8.8vw,2.3rem);margin-top:11px}
+  html[lang="en"] .hero h1{font-size:clamp(1.85rem,8.5vw,2.2rem)}
+  .hero p.sub{font-size:.97rem;line-height:1.62;margin-top:9px}
+  html[lang="en"] .hero p.sub{font-size:.95rem;line-height:1.55}
+  .hero-price .price-card{padding:15px 18px 13px}
+  .hero-price .price-card ul{margin-top:10px;gap:5px}
+  .hero-price .btn-price-buy{margin-top:12px;padding:13px 14px}
+}
+</style>
+
+<style>
 /* ---------- mobile hamburger menu ----------
    Desktop: .nav-menu is display:contents, so links + language slider sit
    inline exactly as before and the burger never shows.
@@ -2018,6 +2068,383 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
   .nav-links a:active{color:#fff;background:rgba(96,165,250,.12)}
 }
 </style>
+<style>
+/* ---------- checkout 1:1 with the reference payment screens ----------
+   Pale blue page, one centred white card, light grey method strip,
+   method-colour number panel, cream instruction box, bordered copy
+   box, blue waiting pill. Homepage untouched: every rule is scoped
+   to the checkout view / open state. */
+body.checkout-open{background:#e2edfb}
+body.checkout-open .ambient,body.checkout-open .grain,
+body.checkout-open #cursorGlow{display:none !important}
+.checkout-view{min-height:100svh;align-content:center;
+  background:linear-gradient(180deg,#e9f2fd 0%,#dfeaf9 100%);
+  padding:22px max(16px,env(safe-area-inset-left,0px))
+          calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+          max(16px,env(safe-area-inset-right,0px))}
+.checkout-shell{width:100%;max-width:560px}
+.checkout-top{justify-content:flex-end;margin:0 2px 12px}
+.checkout-brand{display:none}
+.checkout-view .lang-toggle{background:#fff;border-color:#d7e2f1;
+  box-shadow:0 8px 20px -12px rgba(30,64,120,.35)}
+.checkout-view .lang-opt{color:#64748b}
+.checkout-view .lang-opt.active{color:#fff}
+.checkout-view #order{padding:0;background:#fff;border:1px solid #eef2f8;
+  border-radius:26px;overflow:hidden;color:#111827;
+  box-shadow:0 30px 64px -26px rgba(30,64,120,.32),0 4px 14px -6px rgba(30,64,120,.12)}
+.checkout-view .co-step{margin-top:0}
+.checkout-view .co-step[hidden],.checkout-view .co-method-bar[hidden],
+.checkout-view .co-waiting[hidden],.checkout-view .co-trx-panel[hidden],
+.checkout-view .co-timeout[hidden]{display:none}
+.checkout-view .co-step-indicator{position:absolute;width:1px;height:1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+
+/* header: back arrow, logo, PAYING TO / brand, TOTAL DUE / ৳499 */
+.checkout-view .co-head{align-items:center;gap:12px;padding:20px 22px 16px;border-bottom:0}
+.checkout-view .co-header-back{width:40px;height:40px;min-height:40px;background:none;
+  border:0;border-radius:50%;color:#111827;margin-left:-8px}
+.checkout-view .co-header-back:hover{background:#f1f5f9}
+.checkout-view .co-logo{flex:none;width:46px;height:46px;border-radius:13px;display:grid;
+  place-items:center;color:#fff;font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:1.45rem;font-weight:800;line-height:1;
+  background:linear-gradient(140deg,#3b82f6,#1d4ed8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.checkout-view .co-k{font-size:.8rem;font-weight:700;color:#8a94a6;line-height:1.55;letter-spacing:0}
+html[lang="en"] .checkout-view .co-k{letter-spacing:.09em;text-transform:uppercase}
+.checkout-view .co-brand{font-size:1.18rem;font-weight:800;color:#111827;line-height:1.4;white-space:nowrap}
+.checkout-view .co-due strong{font-size:1.42rem;font-weight:800;color:#111827;line-height:1.35}
+
+/* method strip: light grey band, method badge + name */
+.checkout-view .co-method-bar{display:flex;align-items:center;gap:11px;margin-top:0;
+  padding:12px 22px;background:#f8fafc;border:0;
+  border-top:1px solid #edf1f7;border-bottom:1px solid #edf1f7}
+.checkout-view .co-method-dot{width:32px;height:32px;border-radius:9px;flex:none;
+  display:grid;place-items:center;background:var(--pay-accent);box-shadow:none;
+  color:#fff;font-weight:800;font-size:1rem;line-height:1}
+.checkout-view .co-method-dot::after{content:"b"}
+#order[data-method="nagad"] .co-method-dot::after{content:"ন"}
+#order[data-method="rocket"] .co-method-dot::after{content:"R"}
+.checkout-view .co-method-name{font-size:1.14rem;font-weight:800;color:#111827;line-height:1.45}
+.checkout-view .co-method-send{display:none}
+
+/* phase 1: choose method — clean rows in the white card */
+.checkout-view #stepMethod{padding:22px 22px 24px}
+.checkout-view .co-title{font-size:1.5rem;font-weight:800;color:#111827;line-height:1.5}
+.checkout-view .co-hint{font-size:1.02rem;color:#64748b;line-height:1.65;margin-top:4px}
+.checkout-view #stepMethod .method-grid{gap:12px;margin-top:18px;border-top:0}
+.checkout-view #stepMethod .method-btn{min-height:84px;padding:14px 16px;gap:15px;
+  background:#fff;border:1.5px solid #e2e8f2;border-radius:16px;box-shadow:none;color:#111827}
+.checkout-view #stepMethod .method-btn:hover{border-color:#c3d2e8}
+.checkout-view #stepMethod .method-badge{width:52px;height:52px;border-radius:14px;font-size:1.4rem}
+.checkout-view #stepMethod .method-name{font-size:1.34rem;color:#111827;line-height:1.4}
+.checkout-view #stepMethod .method-sub{font-size:.95rem;color:#8a94a6}
+.checkout-view #stepMethod .method-check{width:30px;height:30px;border:2px solid #d5dde9;
+  background:#fff;color:transparent}
+.checkout-view #stepMethod .method-btn.selected[data-method="bkash"]{background:#fdf2f7;border-color:#e2136e;box-shadow:none}
+.checkout-view #stepMethod .method-btn.selected[data-method="nagad"]{background:#fff7ed;border-color:#f5821f;box-shadow:none}
+.checkout-view #stepMethod .method-btn.selected[data-method="rocket"]{background:#faf5ff;border-color:#a259d9;box-shadow:none}
+.checkout-view .co-continue{margin-top:20px;min-height:60px;padding:15px 16px;
+  font-size:1.16rem;border-radius:16px;background:var(--pay-accent);color:#fff;box-shadow:none}
+.checkout-view .co-continue:disabled{background:#e3eaf3;color:#7d8aa0;filter:none;opacity:1}
+
+/* phase 2: method-colour panel, big white input, Cancel / Submit */
+.checkout-view #checkoutForm{margin-top:0;padding:0 22px 22px;gap:10px}
+.checkout-view .co-number-panel{background:var(--pay-accent);color:#fff;
+  margin:0 -22px;padding:30px 24px 26px;border-radius:0;box-shadow:none}
+.checkout-view .co-number-title{font-size:1.46rem;font-weight:700;color:#fff;
+  text-align:center;line-height:1.55;max-width:26ch;margin-inline:auto}
+html[lang="en"] .checkout-view .co-number-title{line-height:1.35}
+.checkout-view #checkoutForm #ordPhone{margin-top:20px;width:100%;min-height:66px;
+  padding:14px 16px;border-radius:18px;background:#fff;color:#111827;text-align:center;
+  border:3px solid rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(255,255,255,.28);
+  font-size:1.5rem;font-weight:700;letter-spacing:.04em;line-height:1.4}
+.checkout-view #checkoutForm #ordPhone::placeholder{color:#9aa5b5;font-weight:600}
+.checkout-view #checkoutForm #ordPhone:focus{border-color:#fff;outline:none;
+  box-shadow:0 0 0 5px rgba(255,255,255,.5)}
+.checkout-view #checkoutForm #ordPhone.invalid{border-color:#fecdd3;
+  box-shadow:0 0 0 5px rgba(127,29,29,.45)}
+.checkout-view .co-number-hint{margin-top:13px;text-align:center;color:#fff;
+  font-size:.97rem;font-weight:600;line-height:1.65}
+.checkout-view .co-details-title{margin-top:16px;font-size:1.22rem}
+.checkout-view #checkoutForm .co-hint,.checkout-view .email-note{display:none}
+.checkout-view #checkoutForm label{font-size:.98rem;font-weight:700;color:#374151;gap:6px}
+.checkout-view #checkoutForm input{min-height:54px;padding:12px 15px;border-radius:14px;
+  background:#fff;border:1.5px solid #d9e1ec;color:#111827;font-size:1.1rem;line-height:1.5}
+.checkout-view #checkoutForm input::placeholder{color:#9aa5b5}
+.checkout-view #checkoutForm input:focus{border-color:#2563eb;outline:none;
+  box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+.checkout-view #checkoutForm input.invalid{border-color:#e11d48;
+  box-shadow:0 0 0 4px rgba(225,29,72,.14)}
+.checkout-view .co-nav-row{grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.checkout-view .co-back-btn{min-height:62px;padding:14px 12px;border-radius:16px;
+  background:#eef1f5;border:1.5px solid #e2e8f2;color:#1f2937;
+  font-size:1.12rem;font-weight:700;line-height:1.5}
+.checkout-view .co-back-btn:hover{background:#e5eaf1}
+.checkout-view .co-nav-row #orderBtn{width:100%;min-height:62px;padding:14px 12px;
+  border-radius:16px;background:var(--pay-accent);color:#fff;
+  font-size:1.16rem;font-weight:700;line-height:1.5;box-shadow:none}
+.checkout-view .co-nav-row #orderBtn::after{display:none}
+.checkout-view .co-nav-row #orderBtn:disabled{background:#e3eaf3;color:#7d8aa0;
+  opacity:1;filter:none;cursor:not-allowed}
+.checkout-view .copy-note{color:#64748b;font-size:.95rem;text-align:center;line-height:1.65}
+.checkout-view .copy-note.err{color:#dc2626}
+.checkout-view .copy-note.ok{color:#15803d}
+
+/* phase 3: cream instruction, copy box, blue waiting pill */
+.checkout-view #stepWaiting{padding:20px 22px 24px;text-align:center}
+.checkout-view .co-instruction{background:#fffaf0;border:1px solid #f3e2c7;border-radius:16px;
+  padding:17px 18px;text-align:left;color:#1f2937;
+  font-size:1.1rem;font-weight:600;line-height:1.55}
+html[lang="en"] .checkout-view .co-instruction{font-size:1.08rem;line-height:1.5}
+.checkout-view .co-instruction b{color:#2563eb;text-decoration:none;font-weight:800}
+.checkout-view .co-copy-rows{margin-top:16px;border:1.5px solid #e2e8f2;border-radius:16px;
+  background:#fff;overflow:hidden;text-align:left}
+.checkout-view .co-copy-row{display:flex;align-items:center;gap:12px;padding:15px 16px}
+.checkout-view .co-copy-row + .co-copy-row{border-top:1px solid #e8edf5}
+.checkout-view .co-copy-label{font-size:.8rem;white-space:nowrap;font-weight:700;color:#8a94a6;line-height:1.55;letter-spacing:0}
+html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.05em;text-transform:uppercase}
+.checkout-view .co-label-accent{color:#2563eb}
+.checkout-view .co-copy-value{font-size:1.62rem;font-weight:800;color:#111827;
+  line-height:1.35;letter-spacing:.01em;white-space:nowrap}
+.checkout-view .co-copy-value.co-amount{color:#2563eb}
+.checkout-view .co-copy-btn{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;
+  background:#fff;border:1.5px solid #d5dde9;color:#2563eb;
+  font-size:1.02rem;font-weight:700;line-height:1.5;box-shadow:none}
+.checkout-view .co-copy-btn:hover{background:#eff6ff;border-color:#bfdbfe;filter:none}
+.checkout-view .co-copy-btn.copied{background:#dcfce7;border-color:#86efac;color:#15803d}
+.checkout-view .co-order-line{margin-top:11px;font-size:.88rem;color:#94a3b8;
+  text-align:center;line-height:1.55}
+.checkout-view .co-order-line strong{color:#64748b}
+.checkout-view .co-waiting{display:flex;align-items:center;gap:11px;margin-top:13px;
+  padding:15px 17px;border-radius:15px;background:#eef4ff;border:1px solid #dbe7fb;text-align:left}
+.checkout-view .co-pulse{width:13px;height:13px;background:#2563eb;flex:none;
+  box-shadow:0 0 0 6px rgba(37,99,235,.16);animation:coPulseBlue 1.8s ease-out infinite}
+@keyframes coPulseBlue{
+  0%{box-shadow:0 0 0 4px rgba(37,99,235,.22)}
+  70%{box-shadow:0 0 0 11px rgba(37,99,235,0)}
+  100%{box-shadow:0 0 0 4px rgba(37,99,235,.22)}}
+.checkout-view .co-waiting-text{font-size:1.08rem;font-weight:700;color:#2563eb;line-height:1.5}
+.checkout-view .co-waiting.is-partial{background:#ecfdf5;border-color:#a7f3d0}
+.checkout-view .co-waiting.is-partial .co-pulse{background:#16a34a;
+  box-shadow:0 0 0 6px rgba(22,163,74,.16);animation:none}
+.checkout-view .co-waiting.is-partial .co-waiting-text{font-size:1.02rem;color:#047857;line-height:1.55}
+.checkout-view .co-countdown{margin-left:auto;flex:none;font-size:1rem;font-weight:600;
+  color:#475569;line-height:1.5;font-variant-numeric:tabular-nums}
+.checkout-view .co-dont-close{margin-top:17px;font-size:1.02rem;font-weight:500;
+  color:#64748b;text-align:center;line-height:1.6}
+.checkout-view .co-trx-hint{display:inline;margin-top:0;font-size:1rem;font-weight:500;
+  color:#64748b;line-height:1.6}
+.checkout-view .co-trx-link{display:inline;width:auto;min-height:0;margin:0 0 0 5px;padding:4px 2px;
+  background:none;border:0;border-radius:0;color:#2563eb;font-size:1rem;font-weight:600;
+  line-height:1.6;text-decoration:underline;text-underline-offset:3px}
+.checkout-view .co-trx-link:hover{background:none;color:#1d4ed8}
+.checkout-view .co-trx-panel{margin-top:16px;padding:17px;border-radius:16px;background:#f8fafc;
+  border:1.5px solid #e2e8f2;text-align:left;gap:12px}
+.checkout-view .co-trx-panel label{font-size:.98rem;font-weight:700;color:#374151}
+.checkout-view .co-trx-panel input{min-height:54px;padding:12px 15px;border-radius:14px;
+  background:#fff;border:1.5px solid #d9e1ec;color:#111827;font-size:1.1rem}
+.checkout-view .co-trx-panel input::placeholder{color:#9aa5b5}
+.checkout-view .co-trx-panel input:focus{border-color:#2563eb;outline:none;
+  box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+.checkout-view .co-trx-submit{min-height:56px;padding:14px;border-radius:14px;
+  background:#2563eb;color:#fff;font-size:1.08rem;box-shadow:none}
+.checkout-view .co-trx-submit:disabled{background:#e3eaf3;color:#7d8aa0;opacity:1}
+.checkout-view .co-timeout{margin-top:16px;padding:19px 17px;border-radius:16px;
+  background:#fff7ed;border:1.5px solid #fed7aa;text-align:center}
+.checkout-view .co-timeout h3{font-size:1.3rem;color:#9a3412;line-height:1.55}
+.checkout-view .co-timeout p{font-size:1.02rem;color:#7c2d12;line-height:1.7;margin-top:7px}
+.checkout-view .co-again{margin-top:15px;min-height:54px;padding:13px 28px;border-radius:14px;
+  background:#2563eb;color:#fff;font-size:1.05rem;box-shadow:none}
+.checkout-view .co-back{display:block;margin:13px auto 0;padding:9px 14px;min-height:44px;
+  background:none;border:0;color:#8a94a6;font-size:.97rem;font-weight:600;line-height:1.55}
+.checkout-view .co-back:hover{color:#374151}
+
+/* phase 4: verified, same white card */
+.checkout-view .co-success{padding:30px 22px 28px;text-align:center}
+.checkout-view .co-check{width:84px;height:84px;
+  box-shadow:0 18px 36px -14px rgba(34,197,94,.65),inset 0 1px 0 rgba(255,255,255,.45)}
+.checkout-view .co-success h3{font-size:1.7rem;color:#111827;line-height:1.55;margin-top:19px}
+.checkout-view .co-success-body{font-size:1.12rem;color:#475569;line-height:1.75;margin-top:7px}
+.checkout-view .co-success-body b{color:#111827}
+.checkout-view .co-success-meta{margin-top:21px;border:1.5px solid #e2e8f2;border-radius:16px;overflow:hidden}
+.checkout-view .co-success-meta>div{background:#fff;border:0;padding:15px 10px}
+.checkout-view .co-success-meta>div + div{border-left:1px solid #e8edf5}
+.checkout-view .co-success-meta span{font-size:.84rem;color:#8a94a6;letter-spacing:0}
+html[lang="en"] .checkout-view .co-success-meta span{letter-spacing:.07em;text-transform:uppercase}
+.checkout-view .co-success-meta strong{font-size:1.3rem;color:#111827}
+.checkout-view .co-success .co-dont-close{margin-top:17px}
+.checkout-view .co-home-btn{margin-top:20px;min-height:58px;padding:15px 34px;border-radius:15px;
+  background:#2563eb;color:#fff;font-size:1.1rem;box-shadow:none}
+
+@media(max-width:640px){
+  .checkout-view{padding-top:16px;padding-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .checkout-top{margin-bottom:10px}
+  .checkout-view #order{border-radius:24px}
+  .checkout-view .co-head{gap:10px;padding:17px 18px 14px}
+  .checkout-view .co-logo{width:42px;height:42px;border-radius:12px;font-size:1.32rem}
+  .checkout-view .co-brand{font-size:1.1rem}
+  .checkout-view .co-due strong{font-size:1.32rem}
+  .checkout-view .co-method-bar{padding:11px 18px}
+  .checkout-view #stepMethod,.checkout-view #stepWaiting{padding:19px 18px 21px}
+  .checkout-view .co-success{padding:26px 18px 24px}
+  .checkout-view #checkoutForm{padding:0 18px 19px}
+  .checkout-view .co-number-panel{margin:0 -18px;padding:23px 20px 20px}
+  .checkout-view .co-number-title{font-size:1.36rem}
+  .checkout-view #checkoutForm #ordPhone{min-height:62px;font-size:1.4rem;margin-top:17px}
+  .checkout-view .co-title{font-size:1.42rem}
+  .checkout-view #stepMethod .method-btn{min-height:80px;padding:13px 14px}
+  .checkout-view .co-instruction{font-size:1.05rem;padding:14px 16px}
+  .checkout-view .co-copy-rows{margin-top:13px}
+  .checkout-view .co-order-line{margin-top:8px}
+  .checkout-view .co-waiting{margin-top:10px}
+  .checkout-view .co-dont-close{margin-top:13px}
+  .checkout-view .co-back{margin-top:8px}
+  html[lang="en"] .checkout-view .co-instruction{font-size:1.03rem}
+  .checkout-view .co-copy-row{padding:12px 14px}
+  .checkout-view .co-copy-value{font-size:1.5rem}
+  .checkout-view .co-copy-btn{padding:8px 18px}
+  .checkout-view .co-waiting{padding:14px 15px}
+  .checkout-view .co-waiting-text{font-size:1.02rem}
+  .checkout-view .co-countdown{font-size:.95rem}
+  .checkout-view .co-nav-row{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.checkout-view .co-pulse{animation:none}}
+</style>
+<style>
+/* ---------- checkout fit + compact (final override, all 3 phases) ----------
+   Root cause of the cut pink panel: an earlier rule capped
+   .co-number-panel at max-width:100%, so its negative-margin
+   full-bleed could not widen it — it shifted left and left a white
+   gap on the right. Negative margins are gone entirely: the form
+   has no side padding, the colour panel spans the card naturally
+   flush left AND right, and every other form row carries the side
+   inset as margin. Vertical centring uses margin-block:auto in a
+   flex column, so a phase taller than the screen starts at the top
+   instead of clipping the card top / header labels. Sizes are px
+   (like the reference payment screens) so large phone text scaling
+   cannot push the card past the viewport, and spacing is compact. */
+.checkout-view{--co-pad:18px;display:flex;flex-direction:column;
+  width:100%;max-width:100%;min-height:100svh;
+  padding:14px max(16px,env(safe-area-inset-right,0px))
+          calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))
+          max(16px,env(safe-area-inset-left,0px))}
+@media(min-width:641px){.checkout-view{--co-pad:22px}}
+@media(max-width:340px){.checkout-view{--co-pad:16px}}
+.checkout-shell{width:100%;max-width:560px;min-width:0;
+  margin-inline:auto;margin-block:auto}
+.checkout-view,.checkout-view #order,.checkout-view .co-step,
+.checkout-view .co-head,.checkout-view .co-payto,.checkout-view .co-due{font-size:16px}
+.checkout-top{margin:0 0 10px;max-width:100%}
+.checkout-view .lang-opt{font-size:14px;min-height:34px;line-height:1.5}
+.checkout-view #order{width:100%;max-width:100%;min-width:0;
+  border-radius:24px;overflow:hidden}
+.checkout-view .co-head,.checkout-view .co-method-bar,
+.checkout-view .co-step,.checkout-view .method-grid,
+.checkout-view .co-copy-rows,.checkout-view .co-copy-row,
+.checkout-view .co-waiting,.checkout-view .co-nav-row,
+.checkout-view .co-trx-panel{min-width:0;max-width:100%}
+
+/* header */
+.checkout-view .co-head{gap:8px;padding:10px 14px 8px}
+.checkout-view .co-header-back{width:30px;height:34px;min-height:34px;margin-left:0;flex:none}
+.checkout-view .co-logo{width:34px;height:34px;border-radius:10px;font-size:19px;flex:none}
+.checkout-view .co-payto{flex:1 1 auto;min-width:0}
+.checkout-view .co-k{font-size:min(12px,3.5vw);line-height:1.45;padding-top:1px;white-space:nowrap}
+.checkout-view .co-brand{font-size:min(17px,4.5vw);line-height:1.4;white-space:nowrap;letter-spacing:-.01em}
+.checkout-view .co-due{flex:none;min-width:0}
+.checkout-view .co-due strong{font-size:min(19px,5.4vw);line-height:1.35;white-space:nowrap}
+
+/* method strip: full card width, flush both sides */
+.checkout-view .co-method-bar{gap:9px;padding:6px var(--co-pad)}
+.checkout-view .co-method-dot{width:26px;height:26px;border-radius:8px;font-size:14px}
+.checkout-view .co-method-name{font-size:16.5px;line-height:1.4;min-width:0;overflow-wrap:break-word}
+
+/* phase 1: choose method */
+.checkout-view #stepMethod{padding:14px var(--co-pad) 16px}
+.checkout-view .co-title{font-size:20px;line-height:1.45}
+.checkout-view .co-hint{font-size:14px;line-height:1.55;margin-top:2px}
+.checkout-view #stepMethod .method-grid{gap:9px;margin-top:12px}
+.checkout-view #stepMethod .method-btn{min-height:62px;padding:9px 13px;gap:12px;
+  border-radius:14px;min-width:0;max-width:100%}
+.checkout-view #stepMethod .method-badge{width:42px;height:42px;border-radius:12px;font-size:19px;flex:none}
+.checkout-view #stepMethod .method-name{font-size:19px;line-height:1.35;overflow-wrap:break-word}
+.checkout-view #stepMethod .method-sub{font-size:13.5px;line-height:1.4}
+.checkout-view #stepMethod .method-check{width:25px;height:25px;flex:none}
+.checkout-view .co-continue{margin-top:12px;min-height:48px;padding:11px 14px;
+  font-size:16.5px;line-height:1.45;border-radius:13px;max-width:100%}
+
+/* phase 2: colour panel flush left+right, compact details */
+.checkout-view #checkoutForm{margin-top:0;padding:0 0 13px;gap:6px}
+.checkout-view #checkoutForm>*{margin-inline:var(--co-pad);min-width:0;max-width:calc(100% - var(--co-pad) - var(--co-pad))}
+.checkout-view #checkoutForm>.co-number-panel{margin-inline:0;max-width:none;width:auto;
+  padding:14px var(--co-pad) 12px;border-radius:0}
+.checkout-view .co-number-title{font-size:18px;line-height:1.45;max-width:32ch}
+html[lang="en"] .checkout-view .co-number-title{line-height:1.35}
+.checkout-view #checkoutForm #ordPhone{margin-top:10px;min-height:48px;width:100%;max-width:100%;
+  padding:9px 14px;border-radius:15px;font-size:20px;line-height:1.35}
+.checkout-view .co-number-hint{margin-top:7px;font-size:13.5px;line-height:1.55}
+.checkout-view .co-details-title{margin-top:6px;font-size:17px;line-height:1.45}
+/* name + email side by side (stacked only on very narrow screens) */
+.checkout-view .co-details-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:10px;align-items:end;min-width:0}
+@media(max-width:340px){.checkout-view .co-details-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+.checkout-view #checkoutForm label{font-size:13.5px;line-height:1.45;gap:4px;min-width:0}
+.checkout-view #checkoutForm input{min-height:44px;padding:9px 12px;border-radius:12px;
+  font-size:16px;line-height:1.45;width:100%;max-width:100%;min-width:0}
+.checkout-view .co-nav-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+.checkout-view .co-back-btn{min-height:46px;padding:10px;border-radius:13px;
+  font-size:16.5px;line-height:1.45;min-width:0}
+.checkout-view .co-nav-row #orderBtn{min-height:46px;padding:10px;border-radius:13px;
+  font-size:16.5px;line-height:1.45;min-width:0;max-width:100%}
+.checkout-view .copy-note{font-size:14px;line-height:1.6}
+
+/* phase 3: waiting */
+.checkout-view #stepWaiting{padding:12px var(--co-pad)}
+.checkout-view .co-instruction{padding:9px 13px;border-radius:13px;
+  font-size:15px;line-height:1.5;overflow-wrap:break-word}
+html[lang="en"] .checkout-view .co-instruction{font-size:14.5px;line-height:1.45}
+.checkout-view .co-copy-rows{margin-top:9px;border-radius:13px}
+.checkout-view .co-copy-row{gap:10px;padding:7px 12px}
+.checkout-view .co-copy-main{flex:1 1 auto;min-width:0}
+.checkout-view .co-copy-label{font-size:11.5px;line-height:1.45;white-space:normal;overflow-wrap:break-word}
+html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
+.checkout-view .co-copy-value{font-size:min(20px,5.8vw);line-height:1.35;white-space:nowrap}
+.checkout-view .co-copy-btn{flex:none;min-height:36px;padding:5px 14px;font-size:14.5px;line-height:1.45}
+/* order id + change number share one footer row */
+.checkout-view .co-wait-foot{display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-top:6px;min-width:0;max-width:100%}
+.checkout-view .co-order-line{margin-top:0;font-size:13px;line-height:1.5;text-align:left;white-space:nowrap}
+.checkout-view .co-waiting{gap:8px;margin-top:9px;padding:8px 12px;border-radius:13px}
+.checkout-view .co-pulse{width:10px;height:10px}
+.checkout-view .co-waiting-text{flex:1 1 auto;min-width:0;font-size:14.5px;line-height:1.45;overflow-wrap:break-word}
+.checkout-view .co-waiting.is-partial .co-waiting-text{font-size:14.5px;line-height:1.5}
+.checkout-view .co-countdown{flex:none;font-size:13.5px;line-height:1.45;white-space:nowrap}
+.checkout-view .co-dont-close{margin-top:8px;font-size:14px;line-height:1.55;overflow-wrap:break-word}
+.checkout-view .co-trx-hint{font-size:13.5px;line-height:1.55}
+.checkout-view .co-trx-link{font-size:13.5px;line-height:1.55;padding:2px}
+.checkout-view .co-trx-panel{margin-top:10px;padding:12px;border-radius:13px;gap:9px}
+.checkout-view .co-trx-panel label{font-size:14px;line-height:1.5}
+.checkout-view .co-trx-panel input{min-height:44px;padding:9px 13px;border-radius:12px;
+  font-size:16px;width:100%;max-width:100%;min-width:0}
+.checkout-view .co-trx-submit{min-height:46px;padding:10px;border-radius:12px;font-size:15.5px;max-width:100%}
+.checkout-view .co-timeout{margin-top:10px;padding:13px;border-radius:13px}
+.checkout-view .co-timeout h3{font-size:18px;line-height:1.5}
+.checkout-view .co-timeout p{font-size:14.5px;line-height:1.6;margin-top:5px}
+.checkout-view .co-again{margin-top:10px;min-height:44px;padding:10px 22px;border-radius:12px;font-size:15.5px}
+.checkout-view .co-back{margin:0;padding:5px 2px 5px 10px;min-height:34px;font-size:13.5px;line-height:1.5;white-space:nowrap}
+
+/* phase 4: verified */
+.checkout-view .co-success{padding:20px var(--co-pad) 18px}
+.checkout-view .co-check{width:60px;height:60px}
+.checkout-view .co-success h3{font-size:23px;line-height:1.5;margin-top:12px}
+.checkout-view .co-success-body{font-size:15.5px;line-height:1.6;margin-top:5px;overflow-wrap:break-word}
+.checkout-view .co-success-meta{margin-top:13px;border-radius:13px}
+.checkout-view .co-success-meta>div{padding:10px 8px;min-width:0}
+.checkout-view .co-success-meta span{font-size:12.5px;line-height:1.5}
+.checkout-view .co-success-meta strong{font-size:18px;line-height:1.45;overflow-wrap:break-word}
+.checkout-view .co-success .co-dont-close{margin-top:11px}
+.checkout-view .co-home-btn{margin-top:13px;min-height:46px;padding:11px 28px;border-radius:13px;font-size:16px}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -2055,7 +2482,8 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
       chooseMethodTitle:"পেমেন্ট মাধ্যম বাছুন",
       chooseMethodHint:"কীভাবে টাকা পাঠাবেন, সেটা বাছুন।",
       continueBtn:"চালিয়ে যান →", backBtn:"← পেছনে", homeBtn:"হোমে ফিরুন",
-      enterNumberTitle:"আপনার {method} নম্বর দিন যেখান থেকে পাঠাবেন",
+      cancelBtn:"বাতিল", submitBtn:"জমা দিন", phonePh:"যেমন 01 xxxxxxxxx",
+      enterNumberTitle:"আপনার {method} নম্বর দিন, যেখান থেকে পাঠাবেন।",
       stepOf:"ধাপ {n} / ৩",
       chip1t:"গল্প", chip1s:"আইডিয়া থেকে শুরু",
       chip2t:"ক্যারেক্টার", chip2s:"AI দিয়ে তৈরি",
@@ -2090,12 +2518,12 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
       payerLabel:"আপনার {method} নম্বর *",
       payerHint:"ঠিক এই নম্বর থেকেই টাকা পাঠাবেন — তাহলেই পেমেন্ট অটোমেটিক যাচাই হবে।",
       orderNow:"অর্ডার করুন — ৳499", creating:"অর্ডার তৈরি হচ্ছে…",
-      instruction:"{method} অ্যাপ খুলুন, <b>Send Money</b> বাছুন, তারপর <b>৳{amount}</b> নিচের নম্বরে পাঠান।",
-      sendToNumber:"এই নম্বরে পাঠান", sendAmount:"পাঠানোর পরিমাণ",
+      instruction:"{method} অ্যাপে <b>Send Money</b> বাছুন, ঠিক <b>৳{amount}</b> পাঠান।",
+      sendToNumber:"এই নম্বরে পাঠান", sendAmount:"ঠিক পাঠান",
       orderIdLabel:"Order ID", waitingText:"পেমেন্টের অপেক্ষায়…",
       partialText:"৳{received} পেয়েছি ✓ আরো ৳{remaining} একই নম্বর থেকে পাঠান",
       sendAmountRemaining:"আরো পাঠান",
-      dontClose:"পেমেন্ট পেলেই অটোমেটিক যাচাই হবে, কোর্স ইমেইলে যাবে। এই পেজ বন্ধ করবেন না।",
+      dontClose:"অপেক্ষা করুন। আপনার পেমেন্ট অটোমেটিক যাচাই হবে।",
       changeNumber:"← নম্বর বদলান",
       timeoutTitle:"পেমেন্ট এখনো পাওয়া যায়নি",
       timeoutPartialBody:"৳{received} পেয়েছি, কিন্তু বাকি ৳{remaining} এখনো পাওয়া যায়নি। একই নম্বর থেকে বাকি টাকা পাঠিয়ে থাকলে Order ID {id} দিয়ে আমাদের মেসেজ করুন — আমরা যাচাই করে কোর্স পাঠিয়ে দেব।",
@@ -2126,7 +2554,8 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
       chooseMethodTitle:"Choose payment method",
       chooseMethodHint:"Choose how you will send the money.",
       continueBtn:"Continue →", backBtn:"← Back", homeBtn:"Back to home",
-      enterNumberTitle:"Enter your {method} number you will pay from",
+      cancelBtn:"Cancel", submitBtn:"Submit", phonePh:"e.g 01 xxxxxxxxx",
+      enterNumberTitle:"Enter the {method} number you will pay from.",
       stepOf:"Step {n} of 3",
       chip1t:"Story", chip1s:"Start from an idea",
       chip2t:"Character", chip2s:"Created with AI",
@@ -2161,12 +2590,12 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
       payerLabel:"Your {method} number *",
       payerHint:"Send the money from exactly this number — then your payment verifies automatically.",
       orderNow:"Order now — ৳499", creating:"Creating your order…",
-      instruction:"Open the {method} app, choose <b>Send Money</b>, then send <b>৳{amount}</b> to the number below.",
-      sendToNumber:"Send to this number", sendAmount:"Send amount",
-      orderIdLabel:"Order ID", waitingText:"Waiting for your payment…",
+      instruction:"In the {method} app, choose <b>Send Money</b> and send exactly <b>৳{amount}</b>.",
+      sendToNumber:"Send to this number", sendAmount:"Send exactly",
+      orderIdLabel:"Order ID", waitingText:"Waiting for payment…",
       partialText:"Received ৳{received} ✓ Please send ৳{remaining} more from the same number",
       sendAmountRemaining:"Send the rest",
-      dontClose:"Your payment will be verified automatically and the course will be emailed to you. Please do not close this page.",
+      dontClose:"Please wait — verification is automatic.",
       changeNumber:"← Change number",
       timeoutTitle:"Payment not found yet",
       timeoutPartialBody:"We received ৳{received}, but the remaining ৳{remaining} has not arrived yet. If you already sent the rest from the same number, message us with Order ID {id} — we will verify it and send your course.",
@@ -2177,7 +2606,7 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
       amountReceived:"Received",
       checkInbox:"Check your email inbox — if it is not there, check the spam folder too.",
       errCreate:"Sorry, your order could not be created. Please check your internet and try again.",
-      trxFallbackHint:"Verification taking too long?", trxFallbackLink:"Submit Transaction ID",
+      trxFallbackHint:"Taking too long?", trxFallbackLink:"Submit Transaction ID",
       trxFallbackLabel:"Transaction ID (TrxID)",
       trxFallbackPh:"Enter your TrxID",
       trxFallbackSubmit:"Verify with TrxID",
@@ -2269,12 +2698,18 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
   };
   function methodName(m){ return METHOD_NAMES[currentLang][m] || m; }
   function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) || I18N.bn[key] || key; }
+  function phoneIsValid(){
+    var el = document.getElementById("ordPhone");
+    if(!el) return false;
+    var p = el.value.replace(/[\s-]/g, "").replace(/^\+?880/, "0");
+    return /^01[3-9]\d{8}$/.test(p);
+  }
   function setBuy(state){
     buyState = state;
     var b = document.getElementById("orderBtn");
     if(b){
-      b.textContent = t(state === "creating" ? "creating" : "continueBtn");
-      b.disabled = (state === "creating");
+      b.textContent = t(state === "creating" ? "creating" : "submitBtn");
+      b.disabled = (state === "creating") || !phoneIsValid();
     }
   }
   function setNote(key, cls, extra){
@@ -2520,7 +2955,7 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
     var m = selectedMethod || "bkash";
     card.setAttribute("data-method", selectedMethod || "");
     var bar = document.getElementById("coMethodBar");
-    if(bar) bar.hidden = !(selectedMethod && currentStep >= 3);
+    if(bar) bar.hidden = !(selectedMethod && currentStep >= 2);
     var ind = document.getElementById("coStepIndicator");
     if(ind) ind.textContent = currentStep <= 3 ? t("stepOf").replace("{n}", currentStep) : "";
     var nameEl = document.getElementById("coMethodName");
@@ -2531,8 +2966,16 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
     if(phoneInput) phoneInput.setAttribute("aria-label", t("payerLabel").replace("{method}", methodName(m)));
     var ins = document.getElementById("waitInstruction");
     if(ins) ins.innerHTML = t("instruction").replace("{method}", methodName(m)).replace("{amount}", amountToSend());
+    var sendTo = document.getElementById("sendToLabel");
+    if(sendTo) sendTo.innerHTML = currentLang === "en"
+      ? '<span class="co-label-accent">Send Money</span> to this number'
+      : 'এই নম্বরে <span class="co-label-accent">Send Money</span> করুন';
+    var trxToggle = document.getElementById("trxFallbackToggle");
+    if(trxToggle) trxToggle.textContent = currentLang === "en"
+      ? "Submit " + methodName(m) + " Transaction ID"
+      : methodName(m) + " Transaction ID দিন";
     var numEl = document.getElementById("payNumberDisplay");
-    if(numEl) numEl.textContent = formatNumber(PAY_NUMBERS[m]);
+    if(numEl) numEl.textContent = PAY_NUMBERS[m];
     var amtEl = document.getElementById("payAmountDisplay");
     if(amtEl) amtEl.textContent = "৳" + amountToSend();
     var amtLabel = document.getElementById("sendAmountLabel");
@@ -2659,6 +3102,7 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
     el.addEventListener("input", function(){
       el.classList.remove("invalid");
       el.removeAttribute("aria-invalid");
+      setBuy(buyState);
     });
   });
   function stopWaiting(){
@@ -2695,7 +3139,8 @@ nav,.nav-in,.nav-menu{touch-action:manipulation}
     var cd = document.getElementById("countdown");
     var left = Math.max(0, Math.round((waitDeadline - Date.now()) / 1000));
     var mm = Math.floor(left / 60), ss = left % 60;
-    cd.textContent = (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
+    cd.textContent = mm + "m " + (ss < 10 ? "0" : "") + ss + "s " +
+      (currentLang === "en" ? "left" : "বাকি");
     return left;
   }
   /* Part of the money arrived: stay calm, show what is left to send,
