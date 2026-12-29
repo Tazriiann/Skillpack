@@ -91,7 +91,6 @@ nav.scrolled .nav-in{padding-top:7px;padding-bottom:7px;background:rgba(7,11,30,
   font-weight:800;letter-spacing:.01em;transition:transform .125s,box-shadow .125s,filter .125s;will-change:transform;position:relative}
 .btn-molten{background:var(--molten);color:#fff;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.4)}
 .btn-molten:hover{filter:brightness(1.1)}
-.btn-nav{padding:11px 18px;font-size:.88rem}
 @media(max-width:860px){.nav-links{display:none}.nav-in{justify-content:space-between}}
 
 /* ---------- hero ---------- */
@@ -211,10 +210,7 @@ h1 .word>span{display:inline-block}
 </style>
 </head>
 <body>
-<div class="ambient" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div></div>
-<canvas id="sparks" aria-hidden="true"></canvas>
-<div id="cursorGlow" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"></div>
 <div id="progress" aria-hidden="true"></div>
 
 <nav id="nav" class="home-only">
@@ -233,7 +229,6 @@ h1 .word>span{display:inline-block}
         <button type="button" class="lang-opt" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
-    <a class="btn btn-molten btn-nav" href="#checkout" data-i18n="navBuy">কিনুন — ৳499 ↗</a>
     <button type="button" class="nav-burger" id="navBurger" aria-label="মেনু / Menu" aria-expanded="false" aria-controls="navMenu">
       <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
@@ -243,15 +238,15 @@ h1 .word>span{display:inline-block}
 <header class="hero wrap home-only" id="top">
   <div class="hero-grid">
     <div class="hero-copy">
-  <div class="badge reveal-hero"><span class="dot">✦</span><span data-i18n="badge">একদম নতুনদের জন্য · অভিজ্ঞতা লাগবে না</span></div>
+  <div class="badge reveal-hero"><span data-i18n="badge">একদম নতুনদের জন্য · অভিজ্ঞতা লাগবে না</span></div>
   <h1 id="headline" data-i18n-html="headline">AI দিয়ে অ্যানিমেশন <span class="grad">বানান সহজে।</span></h1>
   <p class="sub reveal-hero" data-i18n-html="heroSub">একটি কোর্সেই শিখুন <b>গল্প, ক্যারেক্টার, সিন, ভয়েস, এডিটিং আর পাবলিশ</b> — ধাপে ধাপে, শূন্য থেকে।</p>
     </div>
     <aside class="hero-price">
   <div class="price-card" id="priceCard">
-          <span class="tag" data-i18n="priceTag">✦ Render Lab BD · সম্পূর্ণ কোর্স</span>
+          <span class="tag" data-i18n="priceTag">Render Lab BD · সম্পূর্ণ কোর্স</span>
           <h3>Make AI Animation<br /> Full Guide</h3>
-          <div class="price-big"><span class="amt">৳499</span><span class="per" data-i18n-html="pricePer">একবার কিনলেই হবে</span></div>
+          <div class="price-big"><span class="amt" data-price-display>৳499</span><span class="per" data-i18n-html="pricePer">একবার কিনলেই হবে</span></div>
           <ul>
             <li data-i18n="priceLi1">ধাপে ধাপে সম্পূর্ণ কোর্স</li>
             <li data-i18n="priceLi2">অভিজ্ঞতা ছাড়াই শুরু করা যাবে</li>
@@ -287,7 +282,7 @@ h1 .word>span{display:inline-block}
           <div class="by" data-i18n="coverBy">আইডিয়া থেকে পাবলিশ পর্যন্ত</div>
         </div>
         <div class="play-badge" aria-hidden="true"><span class="play-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span><span data-i18n="coverCourse">কোর্স</span><small data-i18n="coverCourseSmall">COURSE</small></span></div>
-        <div class="price-tag">৳499</div>
+        <div class="price-tag" data-price-display>৳499</div>
         <div class="glare" aria-hidden="true"></div>
       </figure>
       <div class="cover-shadow" aria-hidden="true"></div>
@@ -663,7 +658,7 @@ footer .flogo span{color:var(--orange)}
         </div>
         <div class="co-due">
           <span class="co-k" data-i18n="totalDue">মোট দিতে হবে</span>
-          <strong>৳499</strong>
+          <strong><span class="co-due-was" id="coDueWas" hidden>৳499</span><span id="coDueAmount">৳499</span></strong>
         </div>
       </div>
       <div class="co-method-bar" id="coMethodBar" hidden>
@@ -714,10 +709,25 @@ footer .flogo span{color:var(--orange)}
             <input id="ordEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
           </label>
         </div>
+        <div class="co-coupon" id="couponBox">
+          <button type="button" class="co-coupon-toggle" id="couponToggle" aria-expanded="false" aria-controls="couponPanel" data-i18n="couponHave">কুপন কোড আছে?</button>
+          <div class="co-coupon-panel" id="couponPanel" hidden>
+            <div class="co-coupon-row">
+              <input id="couponInput" name="coupon" type="text" data-i18n-ph="couponPh" placeholder="কুপন কোড লিখুন" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="couponNote" />
+              <button type="button" class="co-coupon-apply" id="couponApplyBtn" data-i18n="couponApply">প্রয়োগ করুন</button>
+            </div>
+            <p class="co-coupon-note" id="couponNote" role="status" aria-live="polite"></p>
+          </div>
+          <div class="co-coupon-applied" id="couponApplied" hidden>
+            <span class="co-coupon-applied-text" id="couponAppliedText"></span>
+            <button type="button" class="co-coupon-remove" id="couponRemoveBtn" data-i18n-aria="couponRemove" aria-label="কুপন সরান">×</button>
+          </div>
+        </div>
         <div class="co-nav-row">
           <button type="button" class="co-back-btn" id="backToMethodBtn" data-i18n="cancelBtn">বাতিল</button>
           <button type="submit" class="btn btn-molten btn-buy" id="orderBtn" data-i18n="submitBtn" disabled>জমা দিন</button>
         </div>
+        <input id="ordWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none" />
         <p class="email-note"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span data-i18n="emailNote">পেমেন্ট যাচাই হলেই কোর্স সরাসরি আপনার ইমেইলে চলে যাবে</span></p>
         <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
       </form>
@@ -774,7 +784,7 @@ footer .flogo span{color:var(--orange)}
         <p class="co-success-body" id="successBody"></p>
         <div class="co-success-meta">
           <div><span data-i18n="orderIdLabel">Order ID</span><strong id="successOrderId">RL-0000</strong></div>
-          <div><span data-i18n="amountReceived">পাওয়া গেছে</span><strong id="successAmount">৳499</strong></div>
+          <div><span data-i18n="amountReceived">পাওয়া গেছে</span><strong id="successAmount" data-price-display>৳499</strong></div>
         </div>
         <p class="co-dont-close" data-i18n="checkInbox">ইমেইলের ইনবক্স দেখুন — না পেলে স্প্যাম ফোল্ডারটাও দেখুন।</p>
         <button type="button" class="btn btn-molten co-home-btn" id="successHomeBtn" data-i18n="homeBtn">হোমে ফিরুন</button>
@@ -807,7 +817,6 @@ section{padding-top:84px}
   .nav-in{padding:8px 8px 8px 13px;gap:10px;border-radius:14px}
   .logo .mark{width:33px;height:33px}
   .logo{font-size:.92rem}
-  .btn-nav{padding:10px 13px;font-size:.84rem;white-space:nowrap}
   .hero{padding:122px 0 10px}
   h1{font-size:clamp(2.35rem,11.5vw,3.4rem);margin-top:24px;max-width:12ch}
   .hero p.sub{font-size:1.02rem;margin-top:20px}
@@ -1304,8 +1313,7 @@ nav{left:0;right:0;margin-inline:auto;transform:none}
   transition:border-color .15s}
 nav.scrolled .nav-in{background:#07080a;padding-top:10px;padding-bottom:10px;
   border-color:rgba(255,255,255,.14)}
-.logo,.btn-nav{flex:none}
-.btn-nav{white-space:nowrap}
+.logo{flex:none}
 @media(max-width:640px){nav.scrolled .nav-in{padding-top:8px;padding-bottom:8px}}
 
 /* Render Lab BD rebrand: footer parent line + longer nav name fits phones */
@@ -1315,12 +1323,10 @@ footer .byline{font-size:.8rem;color:#5f646e;margin-top:4px;line-height:1.7}
   .logo{gap:8px;font-size:.88rem;white-space:nowrap}
   .logo small{font-size:.52rem;letter-spacing:.07em}
   .nav-in{gap:8px;padding-left:10px}
-  .btn-nav{padding:10px 11px;font-size:.82rem}
 }
 @media(max-width:360px){
   .logo{font-size:.8rem}
   .logo small{font-size:.47rem;letter-spacing:.04em}
-  .btn-nav{padding:9px 9px;font-size:.78rem}
 }
 </style>
 
@@ -1344,13 +1350,11 @@ footer .byline{font-size:.8rem;color:#5f646e;margin-top:4px;line-height:1.7}
   .logo{gap:7px;font-size:.84rem}
   .logo .mark{width:30px;height:30px;border-radius:9px}
   .lang-opt{min-width:43px;min-height:32px;padding:4px 7px;font-size:.8rem}
-  .btn-nav{padding:10px 10px;font-size:.8rem}
 }
 @media(max-width:380px){
   .logo{font-size:.78rem}
   .logo .mark{width:27px;height:27px}
   .lang-opt{min-width:40px;padding:4px 6px;font-size:.77rem}
-  .btn-nav{padding:9px 8px;font-size:.76rem}
 }
 /* English mode: Latin type gets its own font + tighter display leading */
 html[lang="en"] body{font-family:"Plus Jakarta Sans","Hind Siliguri",system-ui,sans-serif;line-height:1.65}
@@ -1980,7 +1984,6 @@ nav{z-index:100}
 .lang-opt{position:relative;z-index:2;cursor:pointer}
 .grain,#cursorGlow,#progress{pointer-events:none !important}
 @media(max-width:860px){
-  .btn-nav{display:none !important}
   .nav-in{justify-content:space-between}
   .logo{font-size:.95rem}
   .logo .mark{width:34px;height:34px}
@@ -2442,6 +2445,134 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
 .checkout-view .co-success .co-dont-close{margin-top:11px}
 .checkout-view .co-home-btn{margin-top:13px;min-height:46px;padding:11px 28px;border-radius:13px;font-size:16px}
 </style>
+<style>
+/* ---------- no buy button in the top nav ----------
+   The sticky bottom bar already appears once the price/buy card has
+   scrolled past, so the nav carries no কিনুন button at all — the
+   language slider sits at the right edge at every scroll position
+   and nothing in the nav moves while scrolling. In exchange the
+   ৳499 amount in the price card is a little bigger at every size;
+   on phones the card's margins tighten by the same few pixels so
+   the buy button stays exactly where it was, inside the first
+   screen on entry. */
+.hero-price .price-big .amt{font-size:4.45rem}
+@media(max-width:900px){
+  .hero-price .price-big .amt{font-size:3.25rem}
+}
+@media(min-width:901px) and (max-height:680px){
+  .hero-price .price-big .amt{font-size:3.3rem}
+}
+@media(max-width:640px){
+  .hero-price .price-big{margin-top:3px}
+  .hero-price .price-big .amt{font-size:2.7rem}
+  .hero-price .price-card ul{margin-top:9px}
+}
+@media(max-width:640px) and (max-height:700px){
+  .hero-price .price-card ul{margin-top:7px}
+}
+</style>
+<style>
+/* ---------- unslop pass (homepage only; checkout phases untouched) ----------
+   Flat navy background, solid brand blue instead of gradient text and
+   gradient buttons, no glowing orbs / grain / sparkles / glass blur,
+   solid card surfaces, one radius scale (cards 16px, buttons 12px),
+   static chips. Dark blue brand, Bangla default, buy-above-fold and
+   the ৳499 price card layout are unchanged. */
+:root{--molten:#2563eb;--glow:none;--r:16px}
+body{background:#060a16}
+.ambient{background:#060a16}
+.hero::before,.showcase::before{display:none}
+#chapters,footer{background:none}
+#progress{box-shadow:none}
+
+/* headline + accents: solid blue, no gradient clip, no glow */
+h1 .grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:#5b93ff;-webkit-text-fill-color:#5b93ff;animation:none;filter:none}
+.course-cover .title h3 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:#8fbcff;-webkit-text-fill-color:#8fbcff;font-style:normal}
+.price-big .amt{text-shadow:none}
+
+/* plain badge, no sparkle icon */
+.badge{background:#10131b;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.hero .badge{padding:8px 16px}
+@media(max-width:640px){.hero .badge{padding:6px 13px}}
+
+/* flat solid buttons, no shine sweep, no coloured glow */
+.btn{border-radius:12px}
+.btn-molten{background:#2563eb;color:#fff;box-shadow:none}
+body:not(.checkout-open) .btn-molten:hover{background:#1d4ed8;filter:none}
+.btn-hero::after,.btn-buy::after,.btn-price-buy::after{display:none}
+.btn-price-buy{border-radius:12px}
+.btn-buy.done,.btn-buy.done:disabled{background:#16a34a;box-shadow:none}
+.lang-knob{background:#2563eb;box-shadow:none}
+.course-cover .play-btn,.course-cover .price-tag,.chip .ic{box-shadow:none}
+.ch-detail li::before,.price-card li::before{background:#2563eb;box-shadow:none}
+.chev{box-shadow:none}
+.ch-card.open .chev,.faq-item.open .plus{background:#2563eb}
+
+/* solid surfaces instead of glassmorphism */
+.sticky-in{background:#0c0e13;backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-radius:16px;box-shadow:0 24px 48px -24px rgba(0,0,0,.85)}
+.chip{background:#10131b;backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-radius:12px;box-shadow:0 16px 32px -20px rgba(0,0,0,.85)}
+.course-cover .play-badge{background:#0b0d13;box-shadow:none}
+.course-cover .glare{display:none}
+.ring,.beam{display:none}
+.cover-shadow{animation:none}
+
+/* cards: solid fill, plain shadow, consistent 16px radius */
+.price-card{background:#0d1017;border:1px solid rgba(96,150,255,.3);border-radius:16px;
+  box-shadow:0 24px 48px -28px rgba(0,0,0,.85)}
+.price-card::before,.price-card::after{display:none}
+.show-panel{background:#0a0c12;border-radius:16px;
+  box-shadow:0 28px 56px -30px rgba(0,0,0,.85)}
+.course-cover{border-radius:16px;border-color:rgba(255,255,255,.15);
+  box-shadow:0 32px 56px -28px rgba(0,0,0,.88)}
+.ch-card{background:#0d0f13;border-radius:16px;box-shadow:none}
+.ch-card.open{background:#0f1424;box-shadow:none}
+.faq-item{background:#0d0f13;border-radius:16px;box-shadow:none}
+.faq-item.open{box-shadow:none}
+@media(max-width:860px){.nav-menu{border-radius:16px;
+  box-shadow:0 28px 52px -24px rgba(0,0,0,.9)}}
+
+/* section divider: one plain line, no sparkle medallion, no glow */
+.glow-line{height:1px;background:rgba(255,255,255,.12);animation:none}
+.glow-line::before,.glow-line::after{display:none}
+</style>
+<style>
+/* ---------- coupon (checkout phase 2, same compact card) ---------- */
+.checkout-view .co-due-was{font-size:13px;font-weight:600;color:#94a3b8;
+  text-decoration:line-through;margin-right:6px;white-space:nowrap}
+.checkout-view .co-due-was[hidden]{display:none}
+.checkout-view .co-coupon{min-width:0}
+.checkout-view .co-coupon-toggle{display:inline-block;background:none;border:0;
+  padding:7px 2px;min-height:38px;color:#2563eb;font-size:14.5px;font-weight:700;
+  line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+.checkout-view .co-coupon-toggle:hover{color:#1d4ed8}
+.checkout-view .co-coupon-toggle[hidden],
+.checkout-view .co-coupon-panel[hidden],
+.checkout-view .co-coupon-applied[hidden]{display:none}
+.checkout-view .co-coupon-row{display:flex;gap:8px;min-width:0}
+.checkout-view #checkoutForm #couponInput{flex:1 1 auto;min-width:0;min-height:44px;
+  text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.checkout-view .co-coupon-apply{flex:none;min-height:44px;padding:9px 16px;border:0;
+  border-radius:12px;background:#2563eb;color:#fff;font-size:15px;font-weight:700;line-height:1.45}
+.checkout-view .co-coupon-apply:hover{background:#1d4ed8}
+.checkout-view .co-coupon-apply:disabled{background:#e3eaf3;color:#7d8aa0;cursor:wait}
+.checkout-view .co-coupon-note{margin-top:7px;font-size:13.5px;font-weight:600;
+  line-height:1.55;color:#64748b;overflow-wrap:break-word}
+.checkout-view .co-coupon-note:empty{display:none}
+.checkout-view .co-coupon-note.err{color:#dc2626}
+.checkout-view .co-coupon-note.ok{color:#15803d}
+.checkout-view .co-coupon-applied{display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 13px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0}
+.checkout-view .co-coupon-applied-text{flex:1 1 auto;min-width:0;font-size:14px;
+  font-weight:700;line-height:1.55;color:#065f46;overflow-wrap:break-word}
+.checkout-view .co-coupon-remove{flex:none;width:34px;height:34px;min-height:34px;
+  border-radius:50%;border:1px solid #a7f3d0;background:#fff;color:#047857;
+  font-size:19px;font-weight:700;line-height:1}
+.checkout-view .co-coupon-remove:hover{background:#d1fae5}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -2451,15 +2582,44 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
      PAY_API_URL: deployed Google Apps Script web-app URL (live).
      Orders are created for real and the waiting screen auto-verifies
      against SMS payments recorded by the script.
-     Same number receives bKash, Nagad and Rocket.
+     The hardcoded number below is the fallback for bKash, Nagad and
+     Rocket; the server may override it per method via get_price.
      Owner notification settings live only in the Apps Script. */
   var PAY_API_URL = "https://script.google.com/macros/s/AKfycbzmAjpM7rIcuK2Nxma0qOJbHbOmAthNUZXMGINoOqVqpQKoTNop92Kpt-HwnHCKU_iD/exec";
-  var PAY_AMOUNT = 499;
+  /* Base price: owned by the Sheet (Settings tab) and served by the
+     backend via {action:"get_price"}. PRICE is the single variable
+     every displayed price renders from. The last fetched price is
+     cached so a returning visitor sees it instantly with no flicker,
+     then the fetch below refreshes it. 499 is only the fallback when
+     there is no cache and the fetch fails / is not deployed yet.
+     The server still decides the real amount on create_order — this
+     value is display-only and is never sent as a price. */
+  var DEFAULT_PRICE = 499;
+  var PRICE_CACHE_KEY = "renderlab-base-price";
+  var PRICE = DEFAULT_PRICE;
+  try{
+    var cachedPrice = Math.round(parseFloat(localStorage.getItem(PRICE_CACHE_KEY)));
+    if(isFinite(cachedPrice) && cachedPrice > 0) PRICE = cachedPrice;
+  }catch(e){}
+  /* Hardcoded fallback payment numbers. The get_price response may
+     override each method separately (see fetchBasePrice); a blank,
+     invalid or missing server value keeps the fallback for that
+     method. Server numbers live in memory only — never cached in
+     localStorage — so a changed number takes effect on next load
+     and a stale one can never be shown. */
   var PAY_NUMBERS = {
     bkash:  "01643581957",
     nagad:  "01643581957",
     rocket: "01643581957"
   };
+  var effectivePayNumbers = {
+    bkash: PAY_NUMBERS.bkash,
+    nagad: PAY_NUMBERS.nagad,
+    rocket: PAY_NUMBERS.rocket
+  };
+  function payNumberFor(method){
+    return effectivePayNumbers[method] || PAY_NUMBERS.bkash;
+  }
   var PAY_WAIT_SECONDS = 15 * 60;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -2468,13 +2628,13 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
   /* ---------- i18n: BN default, EN via top slider ---------- */
   var I18N = {
     bn: {
-      title:"Render Lab BD — Make AI Animation Full Guide Course · ৳499",
-      metaDesc:"Render Lab BD — AI অ্যানিমেশন শেখার সম্পূর্ণ কোর্স: গল্প, ক্যারেক্টার, সিন, ভয়েস, এডিটিং ও পাবলিশ। মাত্র ৳499। বিকাশ দিয়ে কিনুন।",
-      navChapters:"ভিতরে কী আছে", navFaq:"প্রশ্ন", navBuy:"কিনুন — ৳499 ↗",
+      title:"Render Lab BD — Make AI Animation Full Guide Course · ৳{price}",
+      metaDesc:"Render Lab BD — AI অ্যানিমেশন শেখার সম্পূর্ণ কোর্স: গল্প, ক্যারেক্টার, সিন, ভয়েস, এডিটিং ও পাবলিশ। মাত্র ৳{price}। বিকাশ দিয়ে কিনুন।",
+      navChapters:"ভিতরে কী আছে", navFaq:"প্রশ্ন",
       badge:"একদম নতুনদের জন্য · অভিজ্ঞতা লাগবে না",
       headline:'AI দিয়ে অ্যানিমেশন <span class="grad">বানান সহজে।</span>',
       heroSub:"একটি কোর্সেই শিখুন <b>গল্প, ক্যারেক্টার, সিন, ভয়েস, এডিটিং আর পাবলিশ</b> — ধাপে ধাপে, শূন্য থেকে।",
-      heroCta:"কোর্সটি কিনুন — ৳499 ↗",
+      heroCta:"কোর্সটি কিনুন — ৳{price} ↗",
       buyNote:"বিকাশ · নগদ · রকেট",
       chooseMethodTitle:"পেমেন্ট মাধ্যম বাছুন",
       chooseMethodHint:"কীভাবে টাকা পাঠাবেন, সেটা বাছুন।",
@@ -2492,7 +2652,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       chaptersP:"৬টি অধ্যায়। যেকোনো অধ্যায়ে ট্যাপ করলেই সেখানেই খুলে যাবে।",
       chListLabel:"কোর্সের অধ্যায়", chapterWord:"অধ্যায়", chapterFoot:"কোর্সের ভিতরে",
       buyH:'একবার কিনুন, <span class="serif">সারাজীবন রাখুন</span>',
-      priceTag:"✦ Render Lab BD · সম্পূর্ণ কোর্স",
+      priceTag:"Render Lab BD · সম্পূর্ণ কোর্স",
       pricePer:"একবার কিনলেই হবে",
       priceLi1:"ধাপে ধাপে সম্পূর্ণ কোর্স",
       priceLi2:"অভিজ্ঞতা ছাড়াই শুরু করা যাবে",
@@ -2506,15 +2666,15 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       errEmail:"সঠিক ইমেইল দিন — যেমন: you@example.com",
       errPhone:"যে নম্বর থেকে পাঠাবেন, সেই 11 সংখ্যার নম্বরটি দিন — যেমন: 01XXXXXXXXX",
       faqH:'সাধারণ <span class="serif">প্রশ্ন</span>',
-      footerLine:"Make AI Animation Full Guide · একটি কোর্স · ৳499 · বিকাশ · নগদ · রকেট",
-      stickyP:"৳499 · কোর্স · বিকাশ · নগদ · রকেট", stickyBtn:"এখনই কিনুন ↗",
+      footerLine:"Make AI Animation Full Guide · একটি কোর্স · ৳{price} · বিকাশ · নগদ · রকেট",
+      stickyP:"৳{price} · কোর্স · বিকাশ · নগদ · রকেট", stickyBtn:"এখনই কিনুন ↗",
       payingTo:"যাকে পাঠাচ্ছেন", totalDue:"মোট দিতে হবে",
       checkoutTitle:"আপনার তথ্য",
       checkoutHint:"নাম ও ইমেইল দিন। পেমেন্ট যাচাই হলেই কোর্স সরাসরি ইমেইলে যাবে।",
       methodLabel:"পেমেন্ট মাধ্যম বাছুন",
       payerLabel:"আপনার {method} নম্বর *",
       payerHint:"ঠিক এই নম্বর থেকেই টাকা পাঠাবেন — তাহলেই পেমেন্ট অটোমেটিক যাচাই হবে।",
-      orderNow:"অর্ডার করুন — ৳499", creating:"অর্ডার তৈরি হচ্ছে…",
+      orderNow:"অর্ডার করুন — ৳{price}", creating:"অর্ডার তৈরি হচ্ছে…",
       instruction:"{method} অ্যাপে <b>Send Money</b> বাছুন, ঠিক <b>৳{amount}</b> পাঠান।",
       sendToNumber:"এই নম্বরে পাঠান", sendAmount:"ঠিক পাঠান",
       orderIdLabel:"Order ID", waitingText:"পেমেন্টের অপেক্ষায়…",
@@ -2537,16 +2697,28 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       trxFallbackSubmit:"TrxID দিয়ে যাচাই করুন",
       trxChecking:"যাচাই হচ্ছে…",
       errTrxEmpty:"TrxID লিখুন — ঘরটি খালি আছে।",
-      errTrxClaim:"এই TrxID দিয়ে পেমেন্ট পাওয়া যায়নি। TrxID ঠিক আছে কিনা দেখুন — অটোমেটিক যাচাই এখনো চলছে, অপেক্ষা করুন।"
+      errTrxClaim:"এই TrxID দিয়ে পেমেন্ট পাওয়া যায়নি। TrxID ঠিক আছে কিনা দেখুন — অটোমেটিক যাচাই এখনো চলছে, অপেক্ষা করুন।",
+      couponHave:"কুপন কোড আছে?", couponPh:"কুপন কোড লিখুন",
+      couponApply:"প্রয়োগ করুন", couponChecking:"যাচাই হচ্ছে…",
+      couponApplied:"✓ {code} প্রয়োগ হয়েছে — ৳{discount} ছাড় · এখন ৳{final}",
+      couponRemove:"কুপন সরান",
+      errCouponEmpty:"কুপন কোড লিখুন — ঘরটি খালি আছে।",
+      errCouponInvalid:"কুপন কোডটি সঠিক নয়",
+      errCouponInactive:"এই কুপনটি এখন চালু নেই",
+      errCouponExpired:"কুপনটির মেয়াদ শেষ",
+      errCouponExhausted:"কুপনটি শেষ হয়ে গেছে",
+      errCouponLimit:"এই কুপন আপনি ইতিমধ্যে ৫ বার ব্যবহার করেছেন",
+      errCouponRate:"অনেকবার চেষ্টা করা হয়েছে — একটু পরে আবার চেষ্টা করুন",
+      errCouponGeneric:"কুপন যাচাই করা যায়নি — ইন্টারনেট চেক করে আবার চেষ্টা করুন"
     },
     en: {
-      title:"Render Lab BD — Make AI Animation Full Guide Course · ৳499",
-      metaDesc:"Render Lab BD — the complete course for learning AI animation: story, character, scenes, voice, editing and publishing. Only ৳499. Buy with bKash, Nagad or Rocket.",
-      navChapters:"What's inside", navFaq:"FAQ", navBuy:"Buy — ৳499 ↗",
+      title:"Render Lab BD — Make AI Animation Full Guide Course · ৳{price}",
+      metaDesc:"Render Lab BD — the complete course for learning AI animation: story, character, scenes, voice, editing and publishing. Only ৳{price}. Buy with bKash, Nagad or Rocket.",
+      navChapters:"What's inside", navFaq:"FAQ",
       badge:"For beginners · No experience needed",
       headline:'Make AI animation <span class="grad">the easy way.</span>',
       heroSub:"Learn <b>story, character, scenes, voice, editing and publishing</b> in one course — step by step, from zero.",
-      heroCta:"Buy the course — ৳499 ↗",
+      heroCta:"Buy the course — ৳{price} ↗",
       buyNote:"bKash · Nagad · Rocket",
       chooseMethodTitle:"Choose payment method",
       chooseMethodHint:"Choose how you will send the money.",
@@ -2564,7 +2736,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       chaptersP:"6 chapters. Tap any chapter and it opens right there.",
       chListLabel:"Course chapters", chapterWord:"Chapter", chapterFoot:"Inside the course",
       buyH:'Buy once, <span class="serif">keep it forever</span>',
-      priceTag:"✦ Render Lab BD · Full Course",
+      priceTag:"Render Lab BD · Full Course",
       pricePer:"One payment, that's it",
       priceLi1:"The complete course, step by step",
       priceLi2:"Start with zero experience",
@@ -2578,15 +2750,15 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       errEmail:"Please enter a valid email — e.g. you@example.com",
       errPhone:"Please enter the 11-digit number you will pay from — e.g. 01XXXXXXXXX",
       faqH:'Common <span class="serif">questions</span>',
-      footerLine:"Make AI Animation Full Guide · One course · ৳499 · bKash · Nagad · Rocket",
-      stickyP:"৳499 · Course · bKash · Nagad · Rocket", stickyBtn:"Buy now ↗",
+      footerLine:"Make AI Animation Full Guide · One course · ৳{price} · bKash · Nagad · Rocket",
+      stickyP:"৳{price} · Course · bKash · Nagad · Rocket", stickyBtn:"Buy now ↗",
       payingTo:"Paying to", totalDue:"Total due",
       checkoutTitle:"Your details",
       checkoutHint:"Enter your name and email. Once payment is verified, the course goes straight to your email.",
       methodLabel:"Choose payment method",
       payerLabel:"Your {method} number *",
       payerHint:"Send the money from exactly this number — then your payment verifies automatically.",
-      orderNow:"Order now — ৳499", creating:"Creating your order…",
+      orderNow:"Order now — ৳{price}", creating:"Creating your order…",
       instruction:"In the {method} app, choose <b>Send Money</b> and send exactly <b>৳{amount}</b>.",
       sendToNumber:"Send to this number", sendAmount:"Send exactly",
       orderIdLabel:"Order ID", waitingText:"Waiting for payment…",
@@ -2609,7 +2781,19 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       trxFallbackSubmit:"Verify with TrxID",
       trxChecking:"Verifying…",
       errTrxEmpty:"Please enter your TrxID — the field is empty.",
-      errTrxClaim:"No payment found for this TrxID. Please check it is correct — automatic verification is still running, please keep waiting."
+      errTrxClaim:"No payment found for this TrxID. Please check it is correct — automatic verification is still running, please keep waiting.",
+      couponHave:"Have a coupon code?", couponPh:"Enter coupon code",
+      couponApply:"Apply", couponChecking:"Checking…",
+      couponApplied:"✓ {code} applied — ৳{discount} off · now ৳{final}",
+      couponRemove:"Remove coupon",
+      errCouponEmpty:"Please enter your coupon code — the field is empty.",
+      errCouponInvalid:"This coupon code is not correct",
+      errCouponInactive:"This coupon is not active right now",
+      errCouponExpired:"This coupon has expired",
+      errCouponExhausted:"This coupon has run out",
+      errCouponLimit:"You have already used this coupon 5 times",
+      errCouponRate:"Too many tries — please wait a little and try again",
+      errCouponGeneric:"Could not check the coupon — please check your internet and try again"
     }
   };
   var chaptersData = {
@@ -2663,7 +2847,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       ["ফোনে বানাতে পারবো?",
        "অবশ্যই, ফোনেও সহজেই বানাতে পারবেন। কোর্সে সবকিছু বিস্তারিতভাবে দেখানো হয়েছে।"],
       ["কীভাবে কিনব?",
-       "নাম, ইমেইল আর যে নম্বর থেকে পাঠাবেন সেটা দিন, তারপর বিকাশ, নগদ বা রকেটে ৳499 Send Money করুন। পেমেন্ট অটোমেটিক যাচাই হবে — আর কিছু লিখতে হবে না।"],
+       "নাম, ইমেইল আর যে নম্বর থেকে পাঠাবেন সেটা দিন, তারপর বিকাশ, নগদ বা রকেটে ৳{price} Send Money করুন। পেমেন্ট অটোমেটিক যাচাই হবে — আর কিছু লিখতে হবে না।"],
       ["কোর্স কীভাবে পাব?",
        "পেমেন্ট যাচাই হলেই কোর্স সরাসরি আপনার ইমেইলে পাঠানো হবে। একবার কিনলেই হবে — কোনো মাসিক ফি নেই, কোর্সটি সারাজীবন আপনার।"]
     ],
@@ -2675,7 +2859,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       ["Can I make animations on my phone?",
        "Of course, you can easily make them on your phone too. Everything is shown in detail in the course."],
       ["How do I buy?",
-       "Enter your name, email and the number you will pay from, then Send Money ৳499 with bKash, Nagad or Rocket. Your payment verifies automatically — nothing else to type."],
+       "Enter your name, email and the number you will pay from, then Send Money ৳{price} with bKash, Nagad or Rocket. Your payment verifies automatically — nothing else to type."],
       ["How will I get the course?",
        "As soon as your payment is verified, the course is sent straight to your email. One payment is all it takes — no monthly fee, the course is yours forever."]
     ]
@@ -2687,14 +2871,115 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
   var currentStep = 1;         /* 1 method · 2 details · 3 waiting · 4 verified */
   var currentOrder = null; /* {id, method, email, phone} */
   var pollTimer = null, countdownTimer = null, waitDeadline = 0;
-  var partialState = null; /* {received, remaining} once part of the ৳499 arrives */
-  function amountToSend(){ return partialState ? partialState.remaining : PAY_AMOUNT; }
+  var partialState = null; /* {received, remaining} once part of the total arrives */
+  /* Coupon: the discount is decided only by the server (check_coupon /
+     create_order responses). The browser never calculates a price it
+     trusts — it only displays the final_price / amount it was given. */
+  var appliedCoupon = null; /* {code, finalPrice, discount, originalPrice} */
+  var serverAmount = null;  /* amount create_order returned, once ordered */
+  var couponNoteKey = null; /* i18n key for the coupon status line */
+  var couponChecking = false;
+  function orderTotal(){
+    if(serverAmount != null) return serverAmount;
+    if(appliedCoupon) return appliedCoupon.finalPrice;
+    return PRICE;
+  }
+  function amountToSend(){ return partialState ? partialState.remaining : orderTotal(); }
   var METHOD_NAMES = {
     bn: {bkash:"বিকাশ", nagad:"নগদ", rocket:"রকেট"},
     en: {bkash:"bKash", nagad:"Nagad", rocket:"Rocket"}
   };
   function methodName(m){ return METHOD_NAMES[currentLang][m] || m; }
-  function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) || I18N.bn[key] || key; }
+  /* Buyer-typed values must never reach innerHTML unescaped: the
+     verified screen prints the buyer's email inside markup. */
+  function escapeHtml(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  /* One idempotency key per checkout attempt: a retried submit after
+     a network failure reuses it (no duplicate order), while starting
+     the details step again mints a fresh one. */
+  var idemKey = null;
+  function freshIdem(){
+    if(window.crypto && typeof window.crypto.randomUUID === "function"){
+      idemKey = window.crypto.randomUUID();
+    } else {
+      idemKey = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
+        var r = Math.random() * 16 | 0;
+        return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
+    return idemKey;
+  }
+  function t(key){
+    var str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.bn[key] || key;
+    return String(str).replace(/\{price\}/g, PRICE);
+  }
+  /* Re-render every displayed price from PRICE: hero amount, cover
+     tag, buy button, sticky bar, footer, title/meta, FAQ answer,
+     checkout total due, phase-2 submit and the waiting copy row
+     (the last three via updateCheckoutTexts/setBuy/orderTotal). */
+  function renderPrice(){
+    document.title = t("title");
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute("content", t("metaDesc"));
+    document.querySelectorAll('meta[property="og:title"],meta[property="og:description"]')
+      .forEach(function(m){
+        m.setAttribute("content", (m.getAttribute("content") || "")
+          .replace(/৳\d[\d,]*/g, "৳" + PRICE));
+      });
+    document.querySelectorAll("[data-price-display]").forEach(function(el){
+      el.textContent = "৳" + PRICE;
+    });
+    document.querySelectorAll('[data-i18n="heroCta"],[data-i18n="footerLine"],[data-i18n="stickyP"]')
+      .forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("#faqList .faq-a p").forEach(function(el){
+      el.textContent = el.textContent.replace(/৳\d[\d,]*/g, "৳" + PRICE);
+    });
+    updateCheckoutTexts();
+    setBuy(buyState);
+  }
+  function setBasePrice(value){
+    var p = Math.round(parseFloat(value));
+    if(!isFinite(p) || p <= 0) return false;
+    PRICE = p;
+    try{ localStorage.setItem(PRICE_CACHE_KEY, String(PRICE)); }catch(e){}
+    renderPrice();
+    return true;
+  }
+  /* A server payment number is trusted only in exact Bangladeshi
+     mobile form once spaces, hyphens and parentheses are stripped;
+     anything else (blank, wrong length, letters, markup) is ignored
+     and that method keeps its hardcoded fallback. The accepted value
+     is digits only and is only ever written via textContent/copy. */
+  function validPayNumber(value){
+    if(value == null) return null;
+    var stripped = String(value).replace(/[\s\-()]/g, "");
+    return /^01[3-9]\d{8}$/.test(stripped) ? stripped : null;
+  }
+  function applyServerPayNumbers(data){
+    if(!data || typeof data !== "object" || data.ok === false) return;
+    var numbers = (data.numbers && typeof data.numbers === "object") ? data.numbers : {};
+    ["bkash", "nagad", "rocket"].forEach(function(method){
+      var candidate = validPayNumber(numbers[method]) ||
+        validPayNumber(numbers[method + "_number"]) ||
+        validPayNumber(data[method + "_number"]);
+      if(candidate) effectivePayNumbers[method] = candidate;
+    });
+  }
+  /* Refresh the base price and per-method payment numbers from the
+     Sheet on every page load. Any failure — offline, unknown_action
+     before the backend deploy, a malformed reply — keeps the cached
+     price (or 499 with no cache) and the fallback numbers. */
+  function fetchBasePrice(){
+    if(PAY_API_URL === "PASTE_APPS_SCRIPT_URL") return;
+    apiPost({action:"get_price"}).then(function(data){
+      applyServerPayNumbers(data);
+      if(data && data.ok) setBasePrice(data.base_price);
+      updateCheckoutTexts();
+    }).catch(function(){ /* keep cached / fallback price and numbers */ });
+  }
   function phoneIsValid(){
     var el = document.getElementById("ordPhone");
     if(!el) return false;
@@ -2705,7 +2990,8 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
     buyState = state;
     var b = document.getElementById("orderBtn");
     if(b){
-      b.textContent = t(state === "creating" ? "creating" : "submitBtn");
+      b.textContent = state === "creating" ? t("creating")
+        : t("submitBtn") + " — ৳" + orderTotal();
       b.disabled = (state === "creating") || !phoneIsValid();
     }
   }
@@ -2754,8 +3040,8 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
     faqsData[currentLang].forEach(function(f,i){
       var item = document.createElement("div");
       item.className = "faq-item" + (keepVisible ? "" : " reveal") + (i===openIndex ? " open" : "");
-      item.innerHTML = '<button type="button" class="faq-q" aria-expanded="'+(i===openIndex?'true':'false')+'"><span>'+f[0]+'</span><span class="plus">+</span></button>' +
-        '<div class="faq-a"><div class="faq-a-in"><p>'+f[1]+'</p></div></div>';
+      item.innerHTML = '<button type="button" class="faq-q" aria-expanded="'+(i===openIndex?'true':'false')+'"><span>'+f[0].replace(/\{price\}/g, PRICE)+'</span><span class="plus">+</span></button>' +
+        '<div class="faq-a"><div class="faq-a-in"><p>'+f[1].replace(/\{price\}/g, PRICE)+'</p></div></div>';
       var q = item.querySelector(".faq-q");
       q.addEventListener("click", function(){
         var open = item.classList.contains("open");
@@ -2815,6 +3101,8 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
   var savedLang = null;
   try{ savedLang = localStorage.getItem("renderlab-lang"); }catch(e){}
   applyLang(savedLang === "en" ? "en" : "bn", true);
+  renderPrice();      /* cached base price, before any fetch returns */
+  fetchBasePrice();   /* then refresh it from the Sheet */
   /* ---------- single-tap activation for nav + language ----------
      Phone webviews can swallow the first synthetic click (the tap only
      applies hover/focus), so touch and pen activate on pointerup —
@@ -2942,7 +3230,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
      Buyer types only name, email and the number they will pay from.
      No Order ID typing, no transaction ID typing, anywhere.
      Backend (Apps Script + SMS forwarding) matches sender number +
-     amount >= 499, then emails the course Drive link to the buyer. */
+     amount >= the order total, then emails the course link. */
   function formatNumber(num){
     return /^01\d{9}$/.test(num) ? num.slice(0,5) + "-" + num.slice(5) : num;
   }
@@ -2955,6 +3243,31 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
     if(bar) bar.hidden = !(selectedMethod && currentStep >= 2);
     var ind = document.getElementById("coStepIndicator");
     if(ind) ind.textContent = currentStep <= 3 ? t("stepOf").replace("{n}", currentStep) : "";
+    var dueAmt = document.getElementById("coDueAmount");
+    if(dueAmt) dueAmt.textContent = "৳" + orderTotal();
+    var dueWas = document.getElementById("coDueWas");
+    if(dueWas){
+      var originalPrice = appliedCoupon ? appliedCoupon.originalPrice : PRICE;
+      dueWas.hidden = (orderTotal() === originalPrice);
+      dueWas.textContent = "৳" + originalPrice;
+    }
+    var appliedBox = document.getElementById("couponApplied");
+    if(appliedBox){
+      appliedBox.hidden = !appliedCoupon;
+      var appliedText = document.getElementById("couponAppliedText");
+      if(appliedText && appliedCoupon) appliedText.textContent = t("couponApplied")
+        .replace("{code}", appliedCoupon.code)
+        .replace("{discount}", appliedCoupon.discount)
+        .replace("{final}", orderTotal());
+      var couponToggle = document.getElementById("couponToggle");
+      if(couponToggle) couponToggle.hidden = !!appliedCoupon;
+      var couponPanel = document.getElementById("couponPanel");
+      if(couponPanel && appliedCoupon) couponPanel.hidden = true;
+      var couponNote = document.getElementById("couponNote");
+      if(couponNote && couponNoteKey) couponNote.textContent = t(couponNoteKey);
+      var couponApply = document.getElementById("couponApplyBtn");
+      if(couponApply) couponApply.textContent = t(couponChecking ? "couponChecking" : "couponApply");
+    }
     var nameEl = document.getElementById("coMethodName");
     if(nameEl) nameEl.textContent = methodName(m);
     var numTitle = document.getElementById("enterNumberTitle");
@@ -2972,7 +3285,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       ? "Submit " + methodName(m) + " Transaction ID"
       : methodName(m) + " Transaction ID দিন";
     var numEl = document.getElementById("payNumberDisplay");
-    if(numEl) numEl.textContent = PAY_NUMBERS[m];
+    if(numEl) numEl.textContent = payNumberFor(m);
     var amtEl = document.getElementById("payAmountDisplay");
     if(amtEl) amtEl.textContent = "৳" + amountToSend();
     var amtLabel = document.getElementById("sendAmountLabel");
@@ -3000,7 +3313,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
             .replace("{remaining}", partialState.remaining).replace("{id}", currentOrder.id)
         : t("timeoutBody").replace("{id}", currentOrder.id);
       var sb = document.getElementById("successBody");
-      if(sb) sb.innerHTML = t("verifiedBody").replace("{email}", currentOrder.email);
+      if(sb) sb.innerHTML = t("verifiedBody").replace("{email}", escapeHtml(currentOrder.email));
     }
   }
   function showStep(step){
@@ -3034,11 +3347,127 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
     }
   }
   document.getElementById("copyPayNumber").addEventListener("click", function(){
-    copyText(PAY_NUMBERS[selectedMethod], this);
+    copyText(payNumberFor(selectedMethod), this);
   });
   document.getElementById("copyPayAmount").addEventListener("click", function(){
     copyText(String(amountToSend()), this);
   });
+  /* ---------- coupon: server checks the code, browser only shows
+     the price the server returns. One person may use a coupon up to
+     5 times — the server counts by phone OR email, so the filled-in
+     phone/email go with the check when present, and create_order
+     re-validates before the order is priced. ---------- */
+  var COUPON_ERRORS = {
+    invalid_code:"errCouponInvalid", coupon_not_found:"errCouponInvalid",
+    coupon_inactive:"errCouponInactive", coupon_expired:"errCouponExpired",
+    coupon_exhausted:"errCouponExhausted", coupon_limit_reached:"errCouponLimit",
+    rate_limited:"errCouponRate"
+  };
+  function couponErrorKey(data){
+    if(!data) return null;
+    var raw = data.error || data.error_code || data.reason ||
+      (typeof data.code === "string" && COUPON_ERRORS[data.code] ? data.code : null);
+    return raw && COUPON_ERRORS[raw] ? COUPON_ERRORS[raw] : null;
+  }
+  function setCouponNote(key, cls){
+    couponNoteKey = key;
+    var n = document.getElementById("couponNote");
+    if(!n) return;
+    n.textContent = key ? t(key) : "";
+    n.classList.toggle("ok", cls === "ok");
+    n.classList.toggle("err", cls === "err");
+  }
+  function clearCoupon(keepPanelOpen){
+    appliedCoupon = null;
+    serverAmount = null;
+    setCouponNote(null, "");
+    var input = document.getElementById("couponInput");
+    if(input){ input.value = ""; input.classList.remove("invalid"); input.removeAttribute("aria-invalid"); }
+    var panel = document.getElementById("couponPanel");
+    var toggle = document.getElementById("couponToggle");
+    if(panel) panel.hidden = !keepPanelOpen;
+    if(toggle) toggle.setAttribute("aria-expanded", keepPanelOpen ? "true" : "false");
+    updateCheckoutTexts();
+    setBuy(buyState);
+  }
+  document.getElementById("couponToggle").addEventListener("click", function(){
+    var panel = document.getElementById("couponPanel");
+    var open = panel.hidden;
+    panel.hidden = !open;
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open) document.getElementById("couponInput").focus();
+  });
+  document.getElementById("couponInput").addEventListener("input", function(){
+    this.classList.remove("invalid");
+    this.removeAttribute("aria-invalid");
+    if(couponNoteKey) setCouponNote(null, "");
+  });
+  document.getElementById("couponInput").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); applyCoupon(); }
+  });
+  document.getElementById("couponApplyBtn").addEventListener("click", applyCoupon);
+  document.getElementById("couponRemoveBtn").addEventListener("click", function(){
+    clearCoupon(false);
+    document.getElementById("couponToggle").focus();
+  });
+  function applyCoupon(){
+    if(couponChecking || appliedCoupon) return;
+    var input = document.getElementById("couponInput");
+    var btn = document.getElementById("couponApplyBtn");
+    var code = input.value.trim().toUpperCase();
+    if(!code){
+      input.classList.add("invalid");
+      input.setAttribute("aria-invalid", "true");
+      setCouponNote("errCouponEmpty", "err");
+      input.focus();
+      return;
+    }
+    input.value = code;
+    input.classList.remove("invalid");
+    input.removeAttribute("aria-invalid");
+    setCouponNote(null, "");
+    couponChecking = true;
+    btn.disabled = true;
+    btn.textContent = t("couponChecking");
+    var phoneRaw = document.getElementById("ordPhone").value.trim();
+    var emailRaw = document.getElementById("ordEmail").value.trim();
+    var payload = {action:"check_coupon", code:code};
+    if(phoneRaw) payload.phone = phoneRaw.replace(/[\s-]/g, "").replace(/^\+?880/, "0");
+    if(emailRaw) payload.email = emailRaw;
+    apiPost(payload).then(function(data){
+      couponChecking = false;
+      btn.disabled = false;
+      btn.textContent = t("couponApply");
+      var finalPrice = data ? Math.round(parseFloat(data.final_price)) : NaN;
+      if(data && data.ok && isFinite(finalPrice) && finalPrice >= 0){
+        var original = Math.round(parseFloat(data.original_price));
+        if(!isFinite(original) || original <= 0) original = PRICE;
+        var discount = Math.round(parseFloat(data.discount));
+        if(!isFinite(discount) || discount < 0) discount = Math.max(0, original - finalPrice);
+        appliedCoupon = {
+          code: (typeof data.code === "string" && data.code) ? data.code : code,
+          finalPrice: finalPrice, discount: discount, originalPrice: original
+        };
+        serverAmount = null;
+        setCouponNote(null, "");
+        /* The coupon was priced off the server's base price: if it
+           moved since page load, sync PRICE (and its cache) to it. */
+        if(original !== PRICE) setBasePrice(original);
+        updateCheckoutTexts();
+        setBuy(buyState);
+      } else {
+        input.classList.add("invalid");
+        input.setAttribute("aria-invalid", "true");
+        setCouponNote(couponErrorKey(data) || "errCouponGeneric", "err");
+      }
+    }).catch(function(err){
+      couponChecking = false;
+      btn.disabled = false;
+      btn.textContent = t("couponApply");
+      setCouponNote(err && /429/.test(String(err.message || err))
+        ? "errCouponRate" : "errCouponGeneric", "err");
+    });
+  }
   document.querySelectorAll(".method-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
       selectedMethod = btn.getAttribute("data-method");
@@ -3053,6 +3482,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
   });
   document.getElementById("continueMethodBtn").addEventListener("click", function(){
     if(!selectedMethod) return;
+    freshIdem();
     showStep(2);
     document.getElementById("ordPhone").focus();
   });
@@ -3060,8 +3490,15 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
     showStep(1);
   });
   var checkoutOpened = false;
+  /* Every buy button (price card, sticky bottom এখনই কিনুন) opens the
+     checkout at phase 1 — choose bKash, Nagad or Rocket — even if a
+     previous visit left it on the details form. A payment already
+     waiting (phase 3) or verified (phase 4) is never reset. */
   document.querySelectorAll('a[href="#checkout"]').forEach(function(a){
-    a.addEventListener("click", function(){ checkoutOpened = true; });
+    a.addEventListener("click", function(){
+      checkoutOpened = true;
+      if(currentStep !== 3 && currentStep !== 4) currentStep = 1;
+    });
   });
   function goHome(){
     if(checkoutOpened && window.history.length > 1) window.history.back();
@@ -3069,7 +3506,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
   }
   document.getElementById("coBackBtn").addEventListener("click", function(){
     if(currentStep === 2) showStep(1);
-    else if(currentStep === 3){ stopWaiting(); showStep(2); }
+    else if(currentStep === 3){ stopWaiting(); freshIdem(); serverAmount = null; showStep(2); }
     else goHome();
   });
   document.getElementById("successHomeBtn").addEventListener("click", goHome);
@@ -3083,6 +3520,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       if(currentStep === 4){
         /* order finished: next visit to checkout starts fresh */
         currentStep = 1; currentOrder = null; selectedMethod = null;
+        clearCoupon(false);
         document.querySelectorAll(".method-btn").forEach(function(b){
           b.classList.remove("selected");
           b.setAttribute("aria-pressed", "false");
@@ -3117,7 +3555,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
     document.getElementById("successOrderId").textContent = currentOrder.id;
     var amt = parseFloat(amount);
     document.getElementById("successAmount").textContent =
-      "৳" + (isFinite(amt) && amt > 0 ? Math.round(amt) : PAY_AMOUNT);
+      "৳" + (isFinite(amt) && amt > 0 ? Math.round(amt) : orderTotal());
     updateCheckoutTexts();
     showStep(4);
   }
@@ -3147,8 +3585,8 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
   function applyPartial(data){
     var received = Math.round(parseFloat(data.received));
     var remaining = Math.round(parseFloat(data.remaining));
-    if(!isFinite(received) && isFinite(remaining)) received = PAY_AMOUNT - remaining;
-    if(!isFinite(remaining) && isFinite(received)) remaining = PAY_AMOUNT - received;
+    if(!isFinite(received) && isFinite(remaining)) received = orderTotal() - remaining;
+    if(!isFinite(remaining) && isFinite(received)) remaining = orderTotal() - received;
     if(!isFinite(received) || !isFinite(remaining) || received <= 0 || remaining <= 0) return;
     var changed = !partialState || partialState.received !== received;
     partialState = {received:received, remaining:remaining};
@@ -3224,9 +3662,38 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
       startWaiting();
       return;
     }
-    apiPost({action:"create_order", name:name, email:email, phone:phone, method:selectedMethod})
+    var honeypot = document.getElementById("ordWebsite");
+    apiPost({action:"create_order", name:name, email:email, phone:phone, method:selectedMethod,
+             coupon: appliedCoupon ? appliedCoupon.code : "",
+             idem: idemKey || freshIdem(), website: honeypot ? honeypot.value : ""})
       .then(function(data){
+        if(data && !data.ok && couponErrorKey(data)){
+          /* Server re-checked the coupon against this phone/email and
+             refused it (e.g. 5 uses reached): drop it, show why, and
+             let the buyer order at full price or try another code. */
+          var key = couponErrorKey(data);
+          clearCoupon(true);
+          setCouponNote(key, "err");
+          setNote(key, "err");
+          setBuy("idle");
+          document.getElementById("couponInput").focus();
+          return;
+        }
         if(!data || !data.ok || !data.order_id) throw new Error("create_order failed");
+        /* Trust the server's amount for the waiting screen, even if it
+           differs from the check_coupon price shown a moment ago. */
+        var amt = Math.round(parseFloat(
+          data.amount != null ? data.amount :
+          data.amount_expected != null ? data.amount_expected :
+          data.final_price != null ? data.final_price :
+          data.total != null ? data.total : data.amount_due));
+        if(isFinite(amt) && amt >= 0){
+          serverAmount = amt;
+          if(appliedCoupon){
+            appliedCoupon.finalPrice = amt;
+            appliedCoupon.discount = Math.max(0, appliedCoupon.originalPrice - amt);
+          }
+        }
         currentOrder = {id:data.order_id, method:selectedMethod, email:email, phone:phone};
         setBuy("idle");
         startWaiting();
@@ -3295,11 +3762,15 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
   });
   document.getElementById("changeNumberBtn").addEventListener("click", function(){
     stopWaiting();
+    freshIdem();
+    serverAmount = null;
     showStep(2);
     document.getElementById("ordPhone").focus();
   });
   document.getElementById("tryAgainBtn").addEventListener("click", function(){
     stopWaiting();
+    freshIdem();
+    serverAmount = null;
     showStep(2);
   });
   updateCheckoutTexts();
@@ -3317,6 +3788,8 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
     nav.classList.toggle("scrolled", y > 40);
     var r = priceCardEl.getBoundingClientRect();
     var priceVisible = r.top < window.innerHeight && r.bottom > 90;
+    /* No buy button in the nav: the sticky bottom bar below is the
+       one that appears once the price/buy card has scrolled past. */
     bar.classList.toggle("show", y > 560 && !priceVisible &&
       !document.body.classList.contains("checkout-open"));
   }
@@ -3446,14 +3919,7 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
         onUpdate:function(){ el.textContent = Math.round(obj.v); }});
     });
 
-    /* gentle course cover float + chip float (desktop only — looping transforms cost scroll smoothness on phones) */
-    if(!isMobile){
-      gsap.to("#courseCover", {y:-15,duration:3.4,ease:"sine.inOut",yoyo:true,repeat:-1,delay:.95});
-      document.querySelectorAll(".float-chip").forEach(function(chip,i){
-        gsap.to(chip, {y:(i%2 ? 13 : -13),duration:2.7+i*.45,ease:"sine.inOut",yoyo:true,repeat:-1,delay:.85});
-      });
-    }
-
+    /* course cover and chips stay still — no floating loop */
     /* scroll reveals: transform/opacity only (blur filters clip glyph edges) */
     gsap.utils.toArray(".reveal").forEach(function(el){
       gsap.fromTo(el, {y:(isMobile?24:44),opacity:0}, {
@@ -3466,32 +3932,6 @@ html[lang="en"] .checkout-view .co-copy-label{letter-spacing:.02em}
     if(!isMobile){
       gsap.fromTo("#showPanel .valley", {yPercent:-6,scale:1.06}, {yPercent:6,scale:1.06,ease:"none",
         scrollTrigger:{trigger:"#showPanel",start:"top bottom",end:"bottom top",scrub:true}});
-      gsap.utils.toArray(".orb").forEach(function(orb,i){
-        gsap.to(orb, {y:(i%2 ? -130 : 130),ease:"none",
-          scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1.2}});
-      });
-    }
-
-    /* course cover glare + glare + chip depth follow mouse */
-    var panel = document.getElementById("showPanel");
-    var cover = document.getElementById("courseCover");
-    var chips = Array.prototype.slice.call(panel.querySelectorAll(".float-chip"));
-    var chipTos = chips.map(function(chip){
-      return {x:gsap.quickTo(chip,"x",{duration:.45,ease:"power3.out"}),
-              depth:parseFloat(chip.getAttribute("data-depth")) || 16};
-    });
-    if(finePointer){
-      panel.addEventListener("mousemove", function(e){
-        var r = panel.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - .5;
-        var py = (e.clientY - r.top) / r.height - .5;
-        cover.style.setProperty("--gx", ((px + .5) * 100) + "%");
-        cover.style.setProperty("--gy", ((py + .5) * 100) + "%");
-        chipTos.forEach(function(c){ c.x(px * c.depth); });
-      });
-      panel.addEventListener("mouseleave", function(){
-        chipTos.forEach(function(c){ c.x(0); });
-      });
     }
 
     /* magnetic buttons */
