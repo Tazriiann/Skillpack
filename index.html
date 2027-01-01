@@ -209,7 +209,7 @@ h1 .word>span{display:inline-block}
 .get-next a:hover{color:var(--amber);gap:13px}
 </style>
 </head>
-<body>
+<body class="launch-locked">
 <div class="ambient" aria-hidden="true"></div>
 <canvas id="particles" aria-hidden="true"></canvas>
 <div id="progress" aria-hidden="true"></div>
@@ -241,6 +241,7 @@ h1 .word>span{display:inline-block}
     <div class="hero-copy">
   <div class="badge reveal-hero"><span data-i18n="badge">একদম নতুনদের জন্য · অভিজ্ঞতা লাগবে না</span></div>
   <h1 id="headline" data-i18n-html="headline">AI দিয়ে অ্যানিমেশন <span class="grad">বানান সহজে।</span></h1>
+  <p class="launch-line" data-i18n="launchLine">চালু হবে ৫ জানুয়ারি থেকে</p>
   <p class="sub reveal-hero" data-i18n-html="heroSub">একটি কোর্সেই শিখুন <b>গল্প, ক্যারেক্টার, সিন, ভয়েস, এডিটিং আর পাবলিশ</b> — ধাপে ধাপে, শূন্য থেকে।</p>
     </div>
     <aside class="hero-price">
@@ -253,7 +254,7 @@ h1 .word>span{display:inline-block}
             <li data-i18n="priceLi2">অভিজ্ঞতা ছাড়াই শুরু করা যাবে</li>
             <li data-i18n="priceLi3">ফোন, ট্যাবলেট বা কম্পিউটারে দেখুন</li>
           </ul>
-          <a class="btn btn-molten btn-price-buy" href="#checkout" data-i18n="heroCta">কোর্সটি কিনুন — ৳499 ↗</a>
+          <button type="button" class="btn btn-molten btn-price-buy buy-cta launch-locked" data-buy-key="heroCta" disabled aria-disabled="true">চালু হবে ৫ জানুয়ারি থেকে</button>
           <p class="price-buy-note" data-i18n="buyNote">বিকাশ · নগদ · রকেট</p>
         </div>
     </aside>
@@ -876,7 +877,7 @@ body.contact-open .home-only{display:none !important}
       <div class="st-t">Render Lab BD — AI Animation Guide</div>
       <div class="st-p" data-i18n="stickyP">৳499 · কোর্স · বিকাশ · নগদ · রকেট</div>
     </div>
-    <a class="btn btn-molten" href="#checkout" data-i18n="stickyBtn">এখনই কিনুন ↗</a>
+    <button type="button" class="btn btn-molten buy-cta launch-locked" data-buy-key="stickyBtn" disabled aria-disabled="true">চালু হবে ৫ জানুয়ারি থেকে</button>
   </div>
 </div>
 
@@ -2960,6 +2961,61 @@ body.checkout-open{background:#E4F7F3}
   .ambient::before{animation:none;opacity:.7}
 }
 </style>
+
+<style>
+/* ---------- January 5 launch lock ----------
+   Bold glowing launch line under the headline; every buy button
+   shows the same line, disabled, until LAUNCH_LOCK is flipped
+   off in the script below. Checkout/coupon/price code untouched. */
+.hero .launch-line{position:relative;display:inline-flex;align-items:center;gap:11px;
+  margin-top:22px;padding:10px 24px;border-radius:999px;max-width:100%;
+  font-size:clamp(1.22rem,2.2vw,1.5rem);font-weight:800;line-height:1.55;letter-spacing:.01em;
+  color:#062A4A;white-space:nowrap;
+  background:linear-gradient(95deg,#36D9C6,#63EBD8 55%,#36D9C6);
+  border:1px solid rgba(163,246,234,.9);
+  box-shadow:0 0 0 1px rgba(54,217,198,.28),0 14px 38px -10px rgba(54,217,198,.8),
+    0 0 36px -4px rgba(54,217,198,.6),inset 0 1px 0 rgba(255,255,255,.7);
+  animation:launchGlow 2.6s ease-in-out infinite}
+.hero .launch-line::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;
+  background:#062A4A;box-shadow:0 0 0 4px rgba(6,42,74,.16)}
+@keyframes launchGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(54,217,198,.28),0 14px 38px -10px rgba(54,217,198,.8),
+    0 0 36px -4px rgba(54,217,198,.6),inset 0 1px 0 rgba(255,255,255,.7)}
+  50%{box-shadow:0 0 0 1px rgba(54,217,198,.45),0 16px 44px -10px rgba(54,217,198,.95),
+    0 0 54px -2px rgba(54,217,198,.85),inset 0 1px 0 rgba(255,255,255,.7)}}
+.hero .launch-line + p.sub{margin-top:20px}
+/* locked buy buttons: still prominent turquoise, clearly inactive —
+   no shine sweep, no hover brighten, no pointer affordance */
+.buy-cta.launch-locked{cursor:not-allowed;filter:saturate(.85);
+  color:#062A4A;-webkit-text-fill-color:#062A4A;opacity:1}
+body:not(.checkout-open) .btn-molten.launch-locked:hover{
+  background:linear-gradient(95deg,#36D9C6,#2CC9B6);filter:saturate(.85)}
+.btn-price-buy.launch-locked::after{display:none}
+@media(max-width:900px){
+  .hero .launch-line{margin-top:16px;font-size:1.24rem;padding:9px 20px}
+  .hero .launch-line + p.sub{margin-top:16px}
+}
+@media(max-width:640px){
+  /* keep the price card + button inside the first phone screen:
+     the launch line's height is partly absorbed by tighter gaps */
+  .hero{padding-top:82px}
+  .hero-grid{gap:13px}
+  .hero .launch-line{margin-top:12px;font-size:1.1rem;line-height:1.5;padding:8px 17px;gap:9px}
+  .hero .launch-line::before{width:8px;height:8px}
+  .hero .launch-line + p.sub{margin-top:11px}
+  /* locked sticky bar: one full-width launch pill, no squeezed title */
+  body.launch-locked .sticky-in>div{display:none}
+  body.launch-locked .sticky-in .btn{flex:1 1 auto;margin-left:0;padding:15px 16px;
+    font-size:1.02rem;line-height:1.55;white-space:normal}
+}
+@media(max-width:640px) and (max-height:700px){
+  .hero .launch-line{margin-top:9px;font-size:1.02rem;padding:7px 15px}
+  .hero .launch-line + p.sub{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .launch-line{animation:none}
+}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -2972,6 +3028,12 @@ body.checkout-open{background:#E4F7F3}
      The hardcoded number below is the fallback for bKash, Nagad and
      Rocket; the server may override it per method via get_price.
      Owner notification settings live only in the Apps Script. */
+  /* ===== LAUNCH LOCK — flip to false on January 5 to reopen buying =====
+     While true: the launch line shows under the headline, every buy
+     button reads the launch text and is disabled, and the #checkout
+     route stays closed. Checkout, coupon and dynamic-price code below
+     is untouched and works again the moment this becomes false. */
+  var LAUNCH_LOCK = true;
   var PAY_API_URL = "https://script.google.com/macros/s/AKfycbzmAjpM7rIcuK2Nxma0qOJbHbOmAthNUZXMGINoOqVqpQKoTNop92Kpt-HwnHCKU_iD/exec";
   /* Base price: owned by the Sheet (Settings tab) and served by the
      backend via {action:"get_price"}. PRICE is the single variable
@@ -3025,6 +3087,7 @@ body.checkout-open{background:#E4F7F3}
       badge:"একদম নতুনদের জন্য · অভিজ্ঞতা লাগবে না",
       headline:'AI দিয়ে অ্যানিমেশন <span class="grad">বানান সহজে।</span>',
       heroSub:"একটি কোর্সেই শিখুন <b>গল্প, ক্যারেক্টার, সিন, ভয়েস, এডিটিং আর পাবলিশ</b> — ধাপে ধাপে, শূন্য থেকে।",
+      launchLine:"চালু হবে ৫ জানুয়ারি থেকে",
       heroCta:"কোর্সটি কিনুন — ৳{price} ↗",
       buyNote:"বিকাশ · নগদ · রকেট",
       chooseMethodTitle:"পেমেন্ট মাধ্যম বাছুন",
@@ -3113,6 +3176,7 @@ body.checkout-open{background:#E4F7F3}
       badge:"For beginners · No experience needed",
       headline:'Make AI animation <span class="grad">the easy way.</span>',
       heroSub:"Learn <b>story, character, scenes, voice, editing and publishing</b> in one course — step by step, from zero.",
+      launchLine:"Launching January 5",
       heroCta:"Buy the course — ৳{price} ↗",
       buyNote:"bKash · Nagad · Rocket",
       chooseMethodTitle:"Choose payment method",
@@ -3327,13 +3391,33 @@ body.checkout-open{background:#E4F7F3}
     document.querySelectorAll("[data-price-display]").forEach(function(el){
       el.textContent = "৳" + PRICE;
     });
-    document.querySelectorAll('[data-i18n="heroCta"],[data-i18n="footerLine"],[data-i18n="stickyP"]')
+    document.querySelectorAll('[data-i18n="footerLine"],[data-i18n="stickyP"]')
       .forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    applyLaunchLock();
     document.querySelectorAll("#faqList .faq-a p").forEach(function(el){
       el.textContent = el.textContent.replace(/৳\d[\d,]*/g, "৳" + PRICE);
     });
     updateCheckoutTexts();
     setBuy(buyState);
+  }
+  /* Buy buttons (price card + sticky bar): locked = launch text,
+     disabled, no pointer affordance; unlocked = the original buy
+     text from each button's data-buy-key, clickable into checkout. */
+  function applyLaunchLock(){
+    document.body.classList.toggle("launch-locked", LAUNCH_LOCK);
+    document.querySelectorAll(".buy-cta").forEach(function(btn){
+      if(LAUNCH_LOCK){
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        btn.classList.add("launch-locked");
+        btn.textContent = t("launchLine");
+      } else {
+        btn.disabled = false;
+        btn.removeAttribute("aria-disabled");
+        btn.classList.remove("launch-locked");
+        btn.textContent = t(btn.getAttribute("data-buy-key"));
+      }
+    });
   }
   function setBasePrice(value){
     var p = Math.round(parseFloat(value));
@@ -3483,6 +3567,7 @@ body.checkout-open{background:#E4F7F3}
         o.setAttribute("aria-pressed", on ? "true" : "false");
       });
     });
+    applyLaunchLock();
     renderChapters(initial ? 0 : openIndexOf("#chList .ch-card"));
     renderFaqs(initial ? -1 : openIndexOf("#faqList .faq-item"), !initial);
     updateCheckoutTexts();
@@ -3898,11 +3983,15 @@ body.checkout-open{background:#E4F7F3}
   /* Every buy button (price card, sticky bottom এখনই কিনুন) opens the
      checkout at phase 1 — choose bKash, Nagad or Rocket — even if a
      previous visit left it on the details form. A payment already
-     waiting (phase 3) or verified (phase 4) is never reset. */
-  document.querySelectorAll('a[href="#checkout"]').forEach(function(a){
-    a.addEventListener("click", function(){
+     waiting (phase 3) or verified (phase 4) is never reset.
+     While LAUNCH_LOCK is on the buttons are disabled and this
+     handler refuses as a second line of defence. */
+  document.querySelectorAll(".buy-cta").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(LAUNCH_LOCK) return;
       checkoutOpened = true;
       if(currentStep !== 3 && currentStep !== 4) currentStep = 1;
+      window.location.hash = "checkout";
     });
   });
   function goHome(){
@@ -3920,7 +4009,10 @@ body.checkout-open{background:#E4F7F3}
     else window.location.hash = "top";
   });
   function syncRoute(){
-    var open = window.location.hash === "#checkout";
+    if(LAUNCH_LOCK && window.location.hash === "#checkout"){
+      try{ window.history.replaceState(null, "", "#top"); }catch(e){}
+    }
+    var open = !LAUNCH_LOCK && window.location.hash === "#checkout";
     var contactOpen = window.location.hash === "#contact";
     document.body.classList.toggle("checkout-open", open);
     document.body.classList.toggle("contact-open", contactOpen);
@@ -4363,6 +4455,7 @@ body.checkout-open{background:#E4F7F3}
     tl.from("nav", {opacity:0,duration:.45,clearProps:"opacity"})
       .from(".badge", {y:26,opacity:0,scale:.94,duration:.35,ease:"back.out(1.8)"}, "-=.225")
       .from("h1 .word > span", {y:42,opacity:0,duration:.5,stagger:.045,ease:"power4.out",clearProps:"transform"}, "-=.2")
+      .from(".launch-line", {y:24,opacity:0,scale:.95,duration:.4,ease:"back.out(1.7)",clearProps:"transform"}, "-=.25")
       .from(".hero .sub", {y:28,opacity:0,duration:.425}, "-=.275")
       .from(".hero-price", {y:34,opacity:0,duration:.45}, "-=.3");
 
